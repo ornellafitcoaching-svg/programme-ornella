@@ -492,6 +492,20 @@
     .j-mac-h{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px}
     .j-bar{height:8px;background:var(--gris-light);border-radius:6px;overflow:hidden}
     .j-bar i{display:block;height:100%;border-radius:6px}
+    .j2-row{margin-bottom:14px}
+    .j2-h{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;margin-bottom:22px}
+    .j2-h b{font-size:.9rem}
+    .j2-track{position:relative;height:10px;background:var(--gris-light);border-radius:6px;margin:0 6px}
+    .j2-fill{position:absolute;left:0;top:0;height:100%;border-radius:6px;transition:width .4s}
+    .j2-thumb{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:3px solid var(--noir);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .4s}
+    .j2-tick{position:absolute;top:-5px;width:2px;height:20px;background:var(--noir);opacity:.45;border-radius:2px}
+    .j2-tl{position:absolute;top:17px;font-size:.6rem;color:var(--gris);transform:translateX(-50%);white-space:nowrap}
+    .j2-tl.up{top:-17px}
+    .j2-rest{display:flex;gap:6px;margin-top:20px;font-size:.74rem}
+    .j2-rest div{flex:1;background:var(--beige);border-radius:8px;padding:5px 8px}
+    .j2-rest div.on{background:#FFF1EC;outline:2px solid var(--rouge)}
+    .j2-rest span{display:block;color:var(--gris);font-size:.64rem;text-transform:uppercase;font-weight:700}
+    .j2-rest .neg{color:#dc2626}
     .j-tip{font-size:.8rem;background:#F0FDF4;color:#166534;border-radius:10px;padding:8px 10px;margin-top:4px}
     .j-tip.warn{background:#FFF7ED;color:#9a3412}
     .j-meal-h{display:flex;justify-content:space-between;align-items:center}
@@ -2492,6 +2506,24 @@ function goalFor(d){var w=new Date(d+'T12:00:00').getDay();
   var g=isTrain(d)?{k:1850,p:135,c:210,f:52,lab:'Jour d\'entraînement'}:{k:1600,p:135,c:140,f:55,lab:(w===0?'Dimanche · ':'')+'Repos · glucides réduits'};
   if(isCheat(d)){g.k+=cheatAdd().k;g.c+=cheatAdd().c;g.f+=cheatAdd().f;g.lab+=' · 🍔 cheat meal inclus (+600 kcal)';}
   return g;}
+function goalMode(d,train){var g=train?{k:1850,p:135,c:210,f:52}:{k:1600,p:135,c:140,f:55};
+  if(isCheat(d)){g.k+=cheatAdd().k;g.c+=cheatAdd().c;g.f+=cheatAdd().f;}
+  return g;}
+// Panneau « où j'en suis » : un curseur par nutriment, avec le repère du jour de repos et le reste à manger avec / sans séance
+function dualHtml(d,t,tr){
+  var A=goalMode(d,true), B=goalMode(d,false);
+  var R=[['Calories','k','kcal','#E8634A'],['Protéines','p','g','#9333ea'],['Glucides','c','g','#f59e0b'],['Lipides','f','g','#1B3A2D']];
+  return R.map(function(m){
+    var key=m[1], e=t[key], a=A[key], b=B[key], act=tr?a:b, mx=Math.max(a,b,e*1.0,1);
+    var pc=function(v){return Math.min(v/mx*100,100);};
+    var ra=a-e, rb=b-e;
+    var fmt=function(x){return x>=0?'<b>'+r0(x)+'</b> '+m[2]:'<b class="neg">+'+r0(-x)+'</b> '+m[2]+' en trop';};
+    var tick=(b<a)?'<div class="j2-tick" style="left:'+pc(b)+'%"></div><div class="j2-tl up" style="left:'+pc(b)+'%">repos '+b+'</div>':'';
+    return '<div class="j2-row"><div class="j2-h"><b>'+m[0]+'</b><span>'+r0(e)+' / '+act+' '+m[2]+(tr?' · séance':' · repos')+'</span></div>'
+      +'<div class="j2-track"><div class="j2-fill" style="width:'+pc(e)+'%;background:'+m[3]+'"></div>'+tick
+      +'<div class="j2-tl" style="left:100%;transform:translateX(-100%)">séance '+a+'</div><div class="j2-thumb" style="left:'+pc(e)+'%"></div></div>'
+      +'<div class="j2-rest"><div'+(tr?' class="on"':'')+'><span>💪 Reste avec séance</span>'+fmt(ra)+'</div><div'+(!tr?' class="on"':'')+'><span>🌿 Reste sans séance</span>'+fmt(rb)+'</div></div></div>';
+  }).join('');}
 function setCheat(on){var k=cheatKey(jDate),was=cheatDay(jDate);sd(k,on?jDate:'');renderJournal();
   showToast(on?(was&&was!==jDate?'🍔 Cheat meal déplacé ici : +600 kcal':'🍔 Cheat meal : +600 kcal ce jour'):'Pas de cheat meal ce jour');}
 function setTrainDay(dt,v){var d=jDay(dt);d.train=v;jSave(dt,d);renderToday();if(v) showToast('Jour d\'entraînement : objectif '+goalFor(dt).k+' kcal 💪'); else showMissAlert(dt);}
@@ -2613,12 +2645,13 @@ function renderJournal(){
   document.getElementById('j-left-l').textContent=left>=0?'kcal restantes':'kcal au-dessus';
   document.getElementById('j-goal').textContent=g.k+' kcal';
   document.getElementById('j-eaten').textContent=r0(t.k)+' kcal';
-  var M=[['Protéines',t.p,g.p,'#E8634A'],['Glucides',t.c,g.c,'#f59e0b'],['Lipides',t.f,g.f,'#1B3A2D']];
-  document.getElementById('j-macros').innerHTML=M.map(function(m){return '<div class="j-mac"><div class="j-mac-h"><span><b>'+m[0]+'</b></span><span>'+r0(m[1])+' / '+m[2]+' g</span></div><div class="j-bar"><i style="width:'+Math.min(m[1]/m[2]*100,100)+'%;background:'+m[3]+'"></i></div></div>';}).join('');
+  document.getElementById('j-macros').innerHTML=dualHtml(jDate,t,tr);
   // conseil
   var tip='', warn=false, hr=new Date().getHours();
   if(!day.items.length) tip='Ajoute ton premier repas avec le bouton +. Astuce : les plans repas s\'ajoutent en 1 clic.';
   else if(left<-150){tip='Tu dépasses de '+r0(-left)+' kcal. Pas de panique : dîner léger (poisson blanc + légumes) ou 20 min de marche. Pas de jeûne demain.';warn=true;}
+  else if(jDate===today && hr>=11 && t.p<g.p*Math.min(1,(hr+new Date().getMinutes()/60-7)/15)-20){var need=r0(g.p-t.p), pace=r0(g.p*Math.min(1,(hr+new Date().getMinutes()/60-7)/15));
+    tip='🥤 Protéines en retard : '+r0(t.p)+' g (à cette heure tu devrais être vers '+pace+' g). Il t\'en manque '+need+' g sur la journée → prends un shaker whey maintenant (+23 g, ~110 kcal)'+(need>35?' puis '+Math.max(30,need-23)+' g de protéines au dîner (150 g de poulet ou de poisson).':'.');warn=true;}
   else if(t.p<g.p-40 && (jDate!==today||hr>=15)){tip='Il te manque '+r0(g.p-t.p)+' g de protéines. Solution rapide : skyr 150 g (+17 g) ou shaker whey (+23 g).';warn=true;}
   else if(!day.items.some(function(x){return x.m==='midi';}) && jDate===today && hr>=14){tip='Pas de déjeuner enregistré : ne le saute pas ! Plan B express = skyr + banane + amandes.';warn=true;}
   else if(left>=0 && left<=150) tip='Parfait, tu es pile dans ton objectif 🎯';
