@@ -1892,7 +1892,7 @@ function santePull(){ if(typeof jsTok!=='function'||!jsTok()) return;
 function santeCard(){
   var rows=santeRows().filter(function(r){return r.poids!=null;});
   var h='<div class="x-card"><div class="x-entry-h">⚖️ Mon poids · Apple Santé</div>';
-  if(!rows.length) return h+'<p class="x-small">En attente de ta balance : dès que ton Raccourci iPhone tourne, ton poids arrive ici tout seul, chaque jour.</p></div>';
+  if(!rows.length) return h+'<p class="x-small">Envoie à Claude une capture de ton historique Renpho (ou dis-lui ton poids du matin) : tes pesées s\'affichent ici avec ta moyenne 7 jours.</p></div>';
   var T=function(d){return new Date(d+'T12:00:00').getTime();};
   var pts=rows.map(function(r){return {d:r.d,v:Number(r.poids)};}).slice(-120);
   var avg=pts.map(function(p){ var w=pts.filter(function(q){return T(q.d)<=T(p.d)&&T(q.d)>T(p.d)-7*864e5;});
