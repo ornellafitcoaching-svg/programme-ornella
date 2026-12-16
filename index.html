@@ -1456,7 +1456,7 @@ function openDay(day,keep){
   }
   var saveBtn=document.createElement('button');
   saveBtn.className='save-session-btn';
-  saveBtn.innerHTML='💾 Enregistrer mes charges';
+  saveBtn.innerHTML='✅ Terminer la séance';
   saveBtn.onclick=function(){ saveSessionCharges(); };
   body.appendChild(saveBtn);
   updateProg();
@@ -1520,8 +1520,8 @@ function buildCard(ex, num, total, abLabel){
       +'<div class="charges-grid">'
         +'<div class="charge-wrap"><label>Ma charge</label>'
           +'<input type="text" class="charge-inp" id="'+ck+'" value="'+cv+'" placeholder="—" inputmode="decimal"'
-          +' onchange="sv(\''+ck+'\',this.value)" oninput="sv(\''+ck+'\',this.value);refreshCalc(\''+ex.id+'\')">'
-          +'<div class="charge-unit">kg séance</div></div>'
+          +' onchange="sv(\''+ck+'\',this.value);autoSaveCharge(\''+ex.id+'\',0)" oninput="sv(\''+ck+'\',this.value);refreshCalc(\''+ex.id+'\');autoSaveCharge(\''+ex.id+'\',1200)">'
+          +'<div class="charge-unit" id="cu-'+ex.id+'">kg · enregistré tout seul</div></div>'
         +'<div class="ds-calc" id="dsc-'+ex.id+'">'+dsHTML(cv,ex.id)+'</div>'
       +'</div>'
       +(ex.duration?'':lastHTML(ex.id))
@@ -1615,6 +1615,14 @@ function eqPanel(){
 }
 function refreshAll(){ if(curDay) P[curDay].ex.forEach(function(e){ refreshCalc(e.id); }); showToast('Poids mis à jour ✓'); }
 function sv(k,v){ LS.setItem(k,v); }
+// Charge tapée = enregistrée toute seule dans l'historique (1 valeur par jour, la dernière gagne) + séance marquée faite
+var _asT={};
+function autoSaveCharge(id,delay){ clearTimeout(_asT[id]); _asT[id]=setTimeout(function(){
+  var c=pf(LS.getItem('c_'+id)); if(!(c>0)) return;
+  histAdd(id);
+  if(curDay){ LS.setItem('ls_'+curDay, new Date().toLocaleDateString('fr-FR')); try{ markTrainedToday(); }catch(e){} }
+  var u=document.getElementById('cu-'+id); if(u){ u.textContent='✓ '+kgs(c)+' kg enregistré'; u.style.color='#16a34a'; }
+},delay||0); }
 
 function saveSessionCharges(){
   if(!curDay) return;
@@ -1627,9 +1635,9 @@ function saveSessionCharges(){
   });
   LS.setItem('ls_'+curDay, new Date().toLocaleDateString('fr-FR')); markTrainedToday();
   var btn=document.querySelector('.save-session-btn');
-  if(btn){ btn.innerHTML='✅ Charges enregistrées !'; btn.style.background='#22c55e';
-    setTimeout(function(){ btn.innerHTML='💾 Enregistrer mes charges'; btn.style.background=''; },2500); }
-  showToast('Charges sauvegardées 💾');
+  if(btn){ btn.innerHTML='✅ Séance enregistrée !'; btn.style.background='#22c55e';
+    setTimeout(function(){ btn.innerHTML='✅ Terminer la séance'; btn.style.background=''; },2500); }
+  showToast('Séance enregistrée 💪');
 }
 
 var RM_CFG = {
