@@ -599,7 +599,13 @@
     .bb-ex i{display:block;font-style:normal;font-size:.74rem;color:var(--gris)}
     .bb-v{flex:0 0 auto;border:none;background:#EAF5EE;border-radius:10px;width:38px;height:38px;font-size:1rem;cursor:pointer}
     .bb-link{display:block;width:100%;margin-top:8px;padding:11px;border:2px solid var(--gris-light);background:#fff;border-radius:12px;font-weight:700;font-size:.85rem;font-family:inherit;cursor:pointer;color:var(--noir)}
-</style>
+.demo-box { background:#FBF6F1; border-radius:12px; margin:9px 0 3px; padding:2px 4px; max-width:420px; }
+    .demo-leg { display:flex; align-items:center; gap:5px; font-size:.68rem; color:#8B7B76; margin:0 0 7px 4px; }
+    .demo-leg span { display:inline-block; width:14px; height:5px; border-radius:3px; }
+    .sante-k { flex:1; background:#FBF6F1; border-radius:12px; padding:9px 8px; text-align:center; }
+    .sante-k b { display:block; font-size:1.05rem; color:#1A0D08; margin:2px 0; }
+    .sante-k span { font-size:.66rem; color:#8B7B76; }
+  </style>
 </head>
 <body>
 
@@ -657,7 +663,7 @@
           <div><b>52 g</b><span>lipides (55 g au repos)</span></div>
           <div><b>210 g</b><span>glucides (140 g au repos)</span></div>
         </div>
-        <p class="x-small">Métabolisme de base ~1 375 kcal (Mifflin-St Jeor) × 1,6 (5 séances + RPM + métier debout) = ~2 200 kcal un jour de séance, ~1 950 un jour de repos. Tu manges 350 kcal de moins que ta dépense <b>chaque jour</b> (1 850 séance / 1 600 repos) ; avec le cheat meal (+600), la moyenne est de ~1 900 kcal/jour → <b>−0,3 à −0,4 kg de gras/semaine</b> (un peu plus les 2 premières semaines avec l'eau), sans perdre de muscle. Protéines 2 g/kg · lipides 0,8 g/kg · glucides = le reste, placés autour de la séance.</p>
+        <p class="x-small">Métabolisme de base ~1 375 kcal (Mifflin-St Jeor) × 1,6 (4 séances + 1-2 RPM + métier debout) = ~2 200 kcal un jour de séance, ~1 950 un jour de repos. Tu manges 350 kcal de moins que ta dépense <b>chaque jour</b> (1 850 séance / 1 600 repos) ; avec le cheat meal (+600), la moyenne est de ~1 900 kcal/jour → <b>−0,3 à −0,4 kg de gras/semaine</b> (un peu plus les 2 premières semaines avec l'eau), sans perdre de muscle. Protéines 2 g/kg · lipides 0,8 g/kg · glucides = le reste, placés autour de la séance.</p>
       </div>
 
       <h3 class="x-h">Journée type (lundi → samedi)</h3>
@@ -1039,26 +1045,28 @@ document.addEventListener('DOMContentLoaded',function(){
 // ─────────────────────────────
 var P = {
   lundi: {
-    emoji:'💪', label:'Lundi', sub:'Fessiers LOURD · Haut fessier · Jonction cuisse-fessier',
+    emoji:'💪', label:'Lundi', sub:'Fessiers LOURD · Épaules · Grand écart 10 min',
     ex:[
       {id:'l0',n:'Activation : abducteur machine',                   s:'2×20',       tip:'Charge légère, pause 2s en ouverture. Tu réveilles le moyen fessier AVANT le lourd.', rest:45},
       {id:'l1',n:'Poussée de hanches barre (Hip Thrust)',             s:'4×6-8',      tip:'Ton exercice roi, maintenant en LOURD. Descends 3s, pause 1s en bas, pousse fort, squeeze 2s en haut, bassin à l\'horizontale, menton rentré (pas de cambrure lombaire).', rest:150, rm:'8rm'},
       {id:'l3',n:'Squat bulgare haltères (Bulgarian Split Squat)',    s:'3×8-10/côté',tip:'Pied avant LOIN du banc, buste penché à 30°, pousse dans le talon. Genou qui avance peu = fessier, pas quadriceps.', rest:90, rm:'8rm'},
       {id:'l5',n:'Soulevé de terre roumain unilatéral haltère (jonction cuisse-fessier)', s:'3×10/côté',tip:'Une main sur un support, haltère dans l\'autre main. Hanche qui part loin derrière, jambe d\'appui légèrement fléchie, descends jusqu\'à sentir l\'étirement SOUS le fessier, 1s de pause, remonte en serrant. C\'est LUI qui dessine le pli fessier-ischio.', rest:75, rm:'12rm'},
       {id:'l2',n:'Abducteur machine buste penché',                    s:'3×15-20',    tip:'Penche le buste en avant, mains sur la machine : ça cible le haut du moyen fessier (effet galbe latéral).', rest:60, rm:'15rm', note:'💡 Dernière série : drop set −30%, enchaîne jusqu\'à l\'échec sans poser.'},
-      {id:'me7',n:'Dead bug',                                         s:'2×8/côté',  tip:'Bas du dos plaqué au sol pendant l\'exercice, tu expires quand le bras et la jambe s\'éloignent. Gaine le transverse = taille qui se resserre, sans épaissir. (Ça n\'enlève pas ta cambrure debout.)', rest:30},
+      {id:'m8',n:'Élévations latérales haltères (épaules rondes)', s:'3×15-20', tip:'Légère inclinaison vers l\'avant, monte jusqu\'à l\'horizontale sans hausser les épaules, descends en 3s. Épaules rondes = taille qui paraît plus fine et haut « Barbie ».', rest:60, rm:'15rm'},
       {id:'vl',n:'Vacuum abdominal (finisher taille fine)', s:'2×30s', tip:'90 secondes, pas plus : expire tout, rentre le nombril vers la colonne et tiens en respirant court. Pas le temps en salle ? Fais-le le matin à jeun en te brossant les dents.', rest:20},
+      {id:'ge1',n:'Grand écart express (muscles chauds)', s:'10 minutes', mob:true, demo:'express', tip:'Juste après la séance, muscles chauds. 45 s par côté, 2 tours : fente basse (bassin en rétroversion) → couch stretch contre un mur ou un banc → demi-grand écart dos long → grand écart sur blocs, hanches bien de face. Tu respires, jamais de douleur vive.', rest:0, duration:600},
     ]
   },
   mardi: {
-    emoji:'🏋️', label:'Mardi', sub:'Dos LARGEUR · Épaules · Arrière des bras',
+    emoji:'🏋️', label:'Mardi', sub:'Haut du corps · Dos LARGE · Épaules rondes · Bras fins',
     ex:[
-      {id:'m0',n:'Tractions (assistées ou lestées)',                  s:'4×6-8',      tip:'Prise un peu plus large que les épaules, pense "coudes dans les poches arrière". Descente 3s complète.', rest:120, rm:'8rm'},
+      {id:'m0',n:'Tractions (assistées ou lestées)',                  s:'4×6-8',      tip:'Prise un peu plus large que les épaules, pense "coudes dans les poches arrière". Descente 3s complète. C\'est LE meilleur exo pour élargir le dos : la taille paraît plus fine.', rest:120, rm:'8rm'},
       {id:'m1',n:'Tirage vertical prise large (Lat Pulldown)',        s:'3×10-12',    tip:'Buste légèrement incliné, tire vers le haut de la poitrine, squeeze 1s, remonte en 3s en laissant les omoplates s\'étirer.', rest:90, rm:'12rm'},
       {id:'m6',n:'Tirage unilatéral poulie haute à genou',            s:'3×12/côté',  tip:'Un genou au sol, tire le coude vers la hanche. Étirement complet en haut : c\'est ce qui élargit le dos.', rest:60, rm:'12rm'},
       {id:'m7',n:'Pull-over poulie haute (corde)',                   s:'3×15',       tip:'Bras quasi tendus, ramène la corde vers les cuisses, squeeze grand dorsal 1s.', rest:0, super:true, rm:'15rm'},
       {id:'m8',n:'Élévations latérales haltères',                    s:'3×15',       tip:'Légère inclinaison vers l\'avant, monte jusqu\'à l\'horizontale, descends en 3s. Épaules plus larges = taille qui paraît plus fine.', rest:75, super:true, rm:'15rm'},
-      {id:'m5',n:'Tirage visage corde (Face Pull)',                   s:'3×15-20',    tip:'Coudes hauts, écarte la corde vers les oreilles, pause 2s. Arrière d\'épaule = épaule ronde et posture redressée.', rest:0, super:true, rm:'15rm'},
+      {id:'m3',n:'Développé épaules haltères assis',                  s:'3×10-12',    tip:'Banc à 80°, coudes légèrement devant, descends jusqu\'aux oreilles, pousse sans verrouiller et SANS hausser les épaules : on veut des épaules rondes, pas des trapèzes.', rest:90, rm:'12rm'},
+      {id:'m5',n:'Tirage visage corde (Face Pull)',                   s:'3×15-20',    tip:'Coudes hauts, écarte la corde vers les oreilles, pause 2s. Arrière d\'épaule = épaule ronde, posture redressée, clavicules qui ressortent.', rest:0, super:true, rm:'15rm'},
       {id:'m9',n:'Extension triceps au-dessus de la tête (corde poulie)', s:'3×12-15', tip:'Dos à la poulie, coudes près de la tête, descends LOIN derrière la nuque (étirement), tends complètement. C\'est le chef long : l\'arrière du bras qui pendouille.', rest:60, super:true, rm:'12rm'},
       {id:'vm',n:'Vacuum abdominal (finisher taille fine)', s:'2×30s', tip:'90 secondes, pas plus : expire tout, rentre le nombril vers la colonne et tiens en respirant court. Pas le temps en salle ? Fais-le le matin à jeun en te brossant les dents.', rest:20},
     ]
@@ -1073,7 +1081,7 @@ var P = {
     ]
   },
   jeudi: {
-    emoji:'🍑', label:'Jeudi', sub:'Ischios · Fessiers volume',
+    emoji:'🍑', label:'Jeudi', sub:'Ischios · Fessiers volume · Grand écart 10 min',
     ex:[
       {id:'j1',n:'Soulevé de terre roumain barre (Romanian Deadlift)',s:'4×8-10',     tip:'Descends 3-4s, barre contre les jambes, hanches loin derrière, dos neutre. Remonte en poussant les hanches. Arrière des cuisses + bas du fessier.', rest:150, rm:'8rm'},
       {id:'j7',n:'Hip thrust machine ou pont fessier barre',          s:'3×12-15',    tip:'Charge modérée, squeeze 2s en haut à chaque rep. Ici on cherche la congestion, pas le max.', rest:90, rm:'12rm', note:'💡 Dernière série : drop set −20% puis +10 reps.'},
@@ -1082,67 +1090,48 @@ var P = {
       {id:'j9',n:'Abducteur machine',                                 s:'3×20',       tip:'Pause 2s en ouverture, retour lent.', rest:0, super:true, rm:'15rm'},
       {id:'j5',n:'Coup de pied arrière câble (Donkey Kick)',          s:'3×15/côté',  tip:'Genou fléchi à 90°, hanche fixe, squeeze 2s en haut.', rest:75, super:true, rm:'15rm'},
       {id:'j3',n:'Presse pieds hauts et larges (finisher)',           s:'3×15',       tip:'Pieds tout en haut de la plateforme et écartés, pointes légèrement ouvertes, descente profonde, pousse dans les talons. Charge MODÉRÉE : c\'est un finisher fessiers, pas un exercice de force.', rest:75, rm:'15rm', note:'💡 1 seule fois par semaine, jamais en lourd : on garde le galbe sans regonfler les cuisses.'},
-      {id:'me8',n:'Pallof press (anti-rotation poulie)',              s:'2×10/côté',  tip:'De profil à la poulie, pousse les bras devant toi et résiste à la rotation. Taille serrée SANS épaissir les obliques.', rest:30},
       {id:'vj',n:'Vacuum abdominal (finisher taille fine)', s:'2×30s', tip:'90 secondes, pas plus : expire tout, rentre le nombril vers la colonne et tiens en respirant court. Pas le temps en salle ? Fais-le le matin à jeun en te brossant les dents.', rest:20},
-    ]
-  },
-  vendredi: {
-    emoji:'✨', label:'Vendredi', sub:'Dos ÉPAISSEUR · Épaules · Bras fermes',
-    ex:[
-      {id:'m2',n:'Rowing barre buste penché',                         s:'4×8-10',     tip:'Dos plat, tire vers le nombril, serre les omoplates 1s. Le dos épais redresse la posture.', rest:120, rm:'8rm'},
-      {id:'m2c',n:'Rowing haltère unilatéral sur banc',               s:'3×10/côté',  tip:'Coude le long du corps, tire vers la hanche, étire bien en bas.', rest:75, rm:'12rm'},
-      {id:'m3',n:'Développé épaules haltères assis',                  s:'3×10-12',    tip:'Banc à 80°, coudes légèrement devant, descends jusqu\'aux oreilles, pousse sans verrouiller. Épaules pleines et rondes = taille qui paraît plus fine.', rest:90, rm:'12rm'},
-      {id:'m4',n:'Oiseau haltères',                                   s:'3×15',       tip:'Penchée à 45°, ouvre sur les côtés, squeeze l\'arrière d\'épaule 2s.', rest:0, super:true, rm:'15rm'},
-      {id:'v4c',n:'Élévations latérales poulie unilatérale',          s:'3×12-15/côté',tip:'Tension continue grâce à la poulie. + 10 partielles en bas de l\'amplitude sur la dernière série.', rest:75, super:true, rm:'15rm'},
-      {id:'v4',n:'Curl marteau',                                      s:'2×12',       tip:'2 séries suffisent, le dos travaille déjà les biceps.', rest:0, super:true, rm:'12rm'},
-      {id:'v3',n:'Triceps corde poulie',                              s:'3×15',       tip:'Extension complète, écarte la corde en bas, 1s de contraction. 2e séance triceps de la semaine : arrière du bras ferme.', rest:60, super:true, rm:'12rm', note:'💡 Dernière série : drop set −30 %.'},
-      {id:'vv',n:'Vacuum abdominal (finisher taille fine)', s:'2×30s', tip:'90 secondes, pas plus : expire tout, rentre le nombril vers la colonne et tiens en respirant court. Pas le temps en salle ? Fais-le le matin à jeun en te brossant les dents.', rest:20},
+      {id:'ge1',n:'Grand écart express (muscles chauds)', s:'10 minutes', mob:true, demo:'express', tip:'Juste après la séance, muscles chauds. 45 s par côté, 2 tours : fente basse (bassin en rétroversion) → couch stretch contre un mur ou un banc → demi-grand écart dos long → grand écart sur blocs, hanches bien de face. Tu respires, jamais de douleur vive.', rest:0, duration:600},
     ]
   },
   samedi: {
-    emoji:'🔥', label:'Samedi', sub:'Fessiers pump · Métabolique · Épaules · Cambrure',
+    emoji:'🔥', label:'Samedi', sub:'Fessiers HAUT (galbe) · Dos large · Épaules · Bras fins',
     ex:[
       {id:'s1',n:'Hip thrust pieds écartés, genoux ouverts',          s:'3×15',       tip:'Pieds plus larges, pointes vers l\'extérieur : plus de haut fessier. Squeeze 2s en haut.', rest:75, rm:'15rm', note:'💡 Dernière série : rest-pause (10s de pause, puis max de reps, 2 fois).'},
       {id:'s6',n:'Pull-through câble (tirage entre les jambes)',     s:'3×15',       tip:'Dos à la poulie basse, corde entre les jambes, hanches loin derrière (étirement ischios), puis pousse les hanches et squeeze 2s. Jonction cuisse-fessier sans charger le dos.', rest:60, rm:'15rm'},
       {id:'s3',n:'Abducteur machine (pulse)',                         s:'3×20',       tip:'10 reps complètes + 10 pulses dans la position ouverte.', rest:45, rm:'15rm'},
-      {id:'s4',n:'Circuit métabolique : kettlebell swing / rameur / montées de genoux', s:'12 minutes', tip:'40s effort / 20s récup, tu enchaînes les 3 en boucle. Swing = poussée de hanches, pas les bras.', rest:0, duration:720},
+      {id:'s8',n:'Tirage vertical prise neutre (poignée V)',          s:'3×12',       tip:'Poignée serrée, coudes le long du corps, tire vers le haut du ventre, étire bien en haut. 2e séance dos de la semaine : que de la largeur, zéro trapèze.', rest:0, super:true, rm:'12rm'},
       {id:'s7',n:'Élévations latérales haltères (3e séance épaules)',   s:'3×15-20',    tip:'Léger, strict, monte jusqu\'à l\'horizontale, descends en 3s. Épaules rondes = effet sablier : taille qui paraît encore plus fine.', rest:0, super:true, rm:'15rm'},
+      {id:'v3',n:'Triceps corde poulie',                              s:'3×15',       tip:'Extension complète, écarte la corde en bas, 1s de contraction. 2e séance triceps : bras fermes et fins, sans les grossir.', rest:0, super:true, rm:'12rm', note:'💡 Dernière série : drop set −30 %.'},
       {id:'w1',n:'Hyperextensions lombaires (dos plat)',             s:'3×15',       tip:'Dos PLAT (pas rond comme jeudi), monte jusqu\'à l\'alignement + un léger au-delà contrôlé, pause 2s. Muscles lombaires toniques = cambrure plus marquée et bas du dos plus ferme.', rest:60, super:true},
-      {id:'me9',n:'Bird dog',                                         s:'2×8/côté',  tip:'À quatre pattes, dos plat, tends le bras et la jambe opposés en expirant, 3s tenu, bassin immobile. Tu gardes ta cambrure naturelle, sans l\'accentuer.', rest:30},
+      {id:'s4',n:'Circuit métabolique : kettlebell swing / rameur / montées de genoux', s:'12 minutes', tip:'⚠️ Seulement si tu n\'as PAS fait de RPM aujourd\'hui. 40s effort / 20s récup, tu enchaînes les 3 en boucle. Swing = poussée de hanches, pas les bras.', rest:0, duration:720},
       {id:'vs',n:'Vacuum abdominal (finisher taille fine)', s:'2×30s', tip:'90 secondes, pas plus : expire tout, rentre le nombril vers la colonne et tiens en respirant court. Pas le temps en salle ? Fais-le le matin à jeun en te brossant les dents.', rest:20},
     ]
   },
   dimanche: {
-    emoji:'🌿', label:'Dimanche', sub:'Repos · Posture & mobilité 15 min',
+    emoji:'🧘‍♀️', label:'Dimanche', sub:'Souplesse · Grand écart avant-arrière · Posture · 25 min à la maison',
     ex:[
+      {id:'ge0',n:'Échauffement : fentes basses dynamiques', s:'2 minutes', mob:true, demo:'echauf', tip:'Genou arrière au sol, tu avances et recules le bassin doucement, 10 allers-retours par côté. Jamais d\'étirement à froid.', rest:0, duration:120},
+      {id:'ge2',n:'Fente basse (Anjaneyasana)', s:'2×45s/côté', mob:true, demo:'fente', hold:45, tip:'Rentre le coccyx et serre le fessier de la jambe arrière AVANT d\'avancer le bassin : c\'est ce qui étire vraiment le psoas. Bras au-dessus de la tête en fin de tenue.', rest:45},
+      {id:'ge3',n:'Lézard (Utthan Pratapasana)', s:'2×45s/côté', mob:true, demo:'lezard', hold:45, tip:'Pied avant à l\'extérieur des mains, descends sur les avant-bras si ça passe. Hanche avant + psoas de la jambe arrière.', rest:45},
+      {id:'ge4',n:'Couch stretch (genou contre le mur)', s:'2×45s/côté', mob:true, demo:'couch', hold:45, tip:'Genou arrière contre le mur (coussin dessous), tibia le long du mur. Redresse le buste petit à petit en serrant le fessier. Le plus dur… et le plus efficace pour le grand écart avant-arrière. Pas de mur : genou au bord du canapé, tibia sur le dossier.', rest:45},
+      {id:'ge5',n:'Demi-grand écart (Ardha Hanumanasana)', s:'2×45s/côté', mob:true, demo:'demi', hold:45, tip:'Hanche au-dessus du genou arrière, pied avant flex. Bascule le bassin vers l\'avant DOS DROIT, mains sur des blocs. Pas de dos rond : on étire les ischios, pas le bas du dos.', rest:45},
+      {id:'ge6',n:'Contracter-relâcher ischios (PNF)', s:'3 cycles/côté', mob:true, demo:'pnf', tip:'Dans le demi-grand écart : pousse le talon dans le sol 6 s à 50 % sans bouger, relâche, expire et descends un peu plus loin, tiens 20 s. 3 fois par côté. C\'est la technique qui fait gagner le plus vite.', rest:0},
+      {id:'ge7',n:'Pigeon (Eka Pada Rajakapotasana)', s:'2×45s/côté', mob:true, demo:'pigeon', hold:45, tip:'Tibia avant en diagonale, bassin de face, buste long et poitrine ouverte. Hanche et fessier de la jambe avant.', rest:45},
+      {id:'ge8',n:'Grand écart avant-arrière (Hanumanasana) sur blocs', s:'2×45s/côté', mob:true, demo:'split', hold:45, tip:'Bloc ou gros coussin sous le bassin, mains sur des blocs. Hanches de face (la hanche de la jambe arrière avance), pied avant flex, dessus du pied arrière au sol. Baisse le bloc au fil des semaines.', rest:45},
       {id:'w5',n:'Étirement pectoraux dans l\'encadrement de porte',  s:'2×45s/côté', tip:'Avant-bras contre le montant, coude à hauteur d\'épaule, avance doucement la poitrine. Épaules qui partent en arrière = poitrine ouverte, épaules plus jolies.', rest:0},
-      {id:'w6',n:'Ouverture thoracique sur rouleau',                  s:'2 minutes',  tip:'Rouleau sous le haut du dos, bras croisés, laisse la poitrine s\'ouvrir. Contre le dos voûté.', rest:0, duration:120},
       {id:'w7',n:'Rentré de menton contre le mur (Chin tuck)',        s:'2×10',       tip:'Dos et tête contre le mur, rentre le menton comme pour faire un double menton, 3s. Tête replacée au-dessus des épaules.', rest:0},
-      {id:'me10',n:'Respiration 90/90 (transverse)',                   s:'2 minutes',  tip:'Allongée, mollets sur un banc ou une chaise, bas du dos au sol. Inspire par le nez en gonflant les côtes sur les côtés, expire longuement en rentrant doucement le ventre. C\'est la base de ta sangle profonde.', rest:0, duration:120},
-      {id:'me11',n:'Mobilité des hanches 90/90',                       s:'2×5/côté',   tip:'Assise, genoux à 90° de chaque côté, buste long. Fais pivoter les genoux d\'un côté à l\'autre sans te pencher. Hanches souples = fessiers qui travaillent mieux et bas du dos plus tranquille.', rest:0},
     ]
   }
 };
 
-
-P.dosComplet = {
-  emoji:'🏋️', label:'Dos complet', sub:'Largeur · Épaisseur · Épaules',
-  ex:[
-    {id:'m0',n:'Tractions (assistées ou lestées)', s:'4×6-8', tip:'Coudes vers les poches arrière, descente 3s complète.', rest:120, rm:'8rm'},
-    {id:'m2',n:'Rowing barre buste penché', s:'3×8-10', tip:'Dos plat, tire vers le nombril, omoplates serrées 1s.', rest:120, rm:'8rm'},
-    {id:'m6',n:'Tirage unilatéral poulie haute à genou', s:'3×12/côté', tip:'Coude vers la hanche, étirement complet en haut.', rest:60, rm:'12rm'},
-    {id:'m7',n:'Pull-over poulie haute (corde)', s:'3×15', tip:'Bras quasi tendus, squeeze grand dorsal 1s.', rest:0, super:true, rm:'15rm'},
-    {id:'m8',n:'Élévations latérales haltères', s:'3×15', tip:'Jusqu\'à l\'horizontale, descente 3s.', rest:75, super:true, rm:'15rm'},
-    {id:'m5',n:'Tirage visage corde (Face Pull)', s:'3×15', tip:'Coudes hauts, pause 2s. Posture.', rest:60, rm:'15rm'},
-  ]
-};
 P.c1 = {
   emoji:'⚡', label:'Fessiers + Dos A', sub:'Lourd · 45-50 min',
   ex:[
     {id:'l1',n:'Poussée de hanches barre (Hip Thrust)', s:'4×6-8', tip:'Lourd. Descente 3s, squeeze 2s en haut, menton rentré.', rest:150, rm:'8rm'},
     {id:'j1',n:'Soulevé de terre roumain barre', s:'3×8-10', tip:'Descente 3-4s, hanches loin derrière, dos neutre.', rest:120, rm:'8rm'},
     {id:'m0',n:'Tractions (assistées ou lestées)', s:'3×6-8', tip:'Coudes vers les poches arrière.', rest:120, rm:'8rm'},
-    {id:'m2',n:'Rowing barre buste penché', s:'3×8-10', tip:'Dos plat, omoplates serrées 1s.', rest:90, rm:'8rm'},
+    {id:'m6',n:'Tirage unilatéral poulie haute à genou', s:'3×12/côté', tip:'Coude vers la hanche, étirement complet en haut : dos large.', rest:60, rm:'12rm'},
     {id:'l2',n:'Abducteur machine buste penché', s:'3×15-20', tip:'Haut du moyen fessier. Aucune pause avant l\'exercice B.', rest:0, super:true, rm:'15rm'},
     {id:'m8',n:'Élévations latérales haltères', s:'3×15', tip:'Jusqu\'à l\'horizontale, descente 3s.', rest:75, super:true, rm:'15rm'},
   ]
@@ -1159,6 +1148,85 @@ P.c2 = {
   ]
 };
 // ─────────────────────────────
+// DÉMOS ANIMÉES SOUPLESSE (silhouette vue de profil, sans vidéo)
+// ─────────────────────────────
+var DEMO_L={T:34,th:30,sh:29,ft:9,ua:19,fa:18};
+// Poses : hanche placée automatiquement au sol (point de jambe le plus bas = sol).
+// t=buste, a1/b1=cuisse/tibia avant, f1=pied avant, a2/b2/f2=jambe arrière, u/w=bras/avant-bras (degrés, 0 = vers l'avant).
+var DEMO={
+  fente:{lab:['Bassin bien droit','Bassin vers l\'avant, bras en haut'],k:[
+    {t:86,a1:10,b1:-100,f1:0,a2:-129,b2:180,f2:180,u:-47,w:-47},
+    {t:96,a1:20,b1:-112,f1:0,a2:-146,b2:180,f2:180,u:100,w:100}]},
+  lezard:{lab:['Mains au sol','Descends sur les avant-bras'],k:[
+    {t:24,a1:24,b1:-114,f1:0,a2:-150,b2:180,f2:180,u:-120,w:-75},
+    {t:12,a1:27,b1:-118,f1:0,a2:-156,b2:180,f2:180,u:-90,w:-2}]},
+  couch:{wall:true,lab:['Penchée, mains sur le genou','Redresse le buste, serre le fessier'],k:[
+    {t:58,a1:10,b1:-100,f1:0,a2:-129,b2:90,f2:90,u:-62,w:-62},
+    {t:93,a1:12,b1:-103,f1:0,a2:-132,b2:90,f2:90,u:-80,w:-60}]},
+  demi:{blocks:'front',lab:['Hanche au-dessus du genou','Bascule dos droit vers l\'avant'],k:[
+    {t:84,a1:-30.6,b1:-30.6,f1:75,a2:-90,b2:180,f2:180,u:-62,w:-62},
+    {t:42,a1:-30.6,b1:-30.6,f1:75,a2:-90,b2:180,f2:180,u:-90,w:-90}]},
+  pnf:{blocks:'front',lab:['Pousse le talon 6 s','Relâche, expire, plus loin'],k:[
+    {t:52,a1:-30.6,b1:-30.6,f1:75,a2:-90,b2:180,f2:180,u:-90,w:-90},
+    {t:36,a1:-30.6,b1:-30.6,f1:75,a2:-90,b2:180,f2:180,u:-90,w:-90}]},
+  pigeon:{lab:['Mains au sol devant','Buste long, poitrine ouverte'],k:[
+    {t:56,a1:-8,b1:-170,f1:180,a2:-171,b2:-171,f2:-171,u:-95,w:-95},
+    {t:90,a1:-8,b1:-170,f1:180,a2:-171,b2:-171,f2:-171,u:-75,w:-35}]},
+  split:{blocks:'pelvis',lab:['Bloc sous le bassin','Descends doucement, bassin de face'],k:[
+    {t:90,a1:-15.7,b1:-15.7,f1:78,a2:-164.3,b2:-164.3,f2:-164.3,u:-90,w:-90},
+    {t:92,a1:-6.8,b1:-6.8,f1:84,a2:-173.2,b2:-173.2,f2:-173.2,u:96,w:96}]}
+};
+DEMO.express={seq:['fente','couch','demi','split']};
+DEMO.echauf={speed:2.2,lab:['Fente basse','Pousse les hanches, reviens'],k:DEMO.fente.k};
+function demoPts(p){
+  var L=DEMO_L, r=Math.PI/180, P={h:[0,0]};
+  function g(a,b,ang,len){ return [a[0]+len*Math.cos(ang*r), a[1]+len*Math.sin(ang*r)]; }
+  P.k1=g(P.h,0,p.a1,L.th); P.a1=g(P.k1,0,p.b1,L.sh); P.t1=g(P.a1,0,p.f1,L.ft);
+  P.k2=g(P.h,0,p.a2,L.th); P.a2=g(P.k2,0,p.b2,L.sh); P.t2=g(P.a2,0,p.f2,L.ft);
+  var lo=Math.min(P.k1[1],P.a1[1],P.t1[1],P.k2[1],P.a2[1],P.t2[1]);
+  ['h','k1','a1','t1','k2','a2','t2'].forEach(function(k){ P[k]=[P[k][0],P[k][1]-lo]; });
+  P.s=g(P.h,0,p.t,L.T); P.hd=g(P.s,0,p.t,10); P.e=g(P.s,0,p.u,L.ua); P.w=g(P.e,0,p.w,L.fa);
+  return P;
+}
+function demoLerp(a,b,x){ var o={}; Object.keys(a).forEach(function(k){ o[k]=a[k]+(b[k]-a[k])*x; }); return o; }
+function demoSVG(key,P,lab){
+  var D=DEMO[key]||{}, X=function(p){return (100+p[0]).toFixed(1);}, Y=function(p){return (102-p[1]).toFixed(1);};
+  var ln=function(a,b,c,w){ return '<line x1="'+X(a)+'" y1="'+Y(a)+'" x2="'+X(b)+'" y2="'+Y(b)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'; };
+  var pl=function(arr,c,w){ return '<polyline points="'+arr.map(function(p){return X(p)+','+Y(p);}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'; };
+  var s='<line x1="8" y1="102.5" x2="192" y2="102.5" stroke="#E7DCD3" stroke-width="2.5" stroke-linecap="round"/>';
+  if(D.wall){ var wx=100+P.k2[0]-4; s+='<rect x="'+(wx-5).toFixed(1)+'" y="40" width="5" height="62" rx="1.5" fill="#EADFD6"/>'; }
+  if(D.blocks==='front'&&P.w[1]<22){ s+='<rect x="'+(100+P.w[0]-7).toFixed(1)+'" y="'+(Math.min(102-P.w[1],101)).toFixed(1)+'" width="14" height="'+Math.max(1,P.w[1]).toFixed(1)+'" rx="2" fill="#F3C9A8"/>'; }
+  if(D.blocks==='pelvis'){ var bh=Math.max(1,P.h[1]-4); s+='<rect x="'+(100+P.h[0]-8).toFixed(1)+'" y="'+(102-bh).toFixed(1)+'" width="16" height="'+bh.toFixed(1)+'" rx="2" fill="#F3C9A8"/>'; }
+  s+=pl([P.h,P.k2,P.a2,P.t2],'#8FAE8B',6.5);
+  s+=ln(P.h,P.s,'#4A4048',8)+'<circle cx="'+X(P.hd)+'" cy="'+Y(P.hd)+'" r="6.8" fill="#4A4048"/>';
+  s+=pl([P.h,P.k1,P.a1,P.t1],'#C96358',6.5);
+  s+=pl([P.s,P.e,P.w],'#6B5E66',4.6);
+  return '<svg viewBox="0 0 200 112" width="100%" role="img" aria-label="Démo">'+s+'<text x="100" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A84E44" font-family="system-ui,-apple-system,sans-serif">'+(lab||'')+'</text></svg>';
+}
+// boucle : pose 1 (tenue) → transition → pose 2 (tenue) → retour
+function demoFrame(key,tms){
+  var D=DEMO[key]; if(!D) return '';
+  if(D.seq){ var per=5200, i=Math.floor(tms/per)%D.seq.length; return demoFrame(D.seq[i],tms%per); }
+  var sp=D.speed||1, c=5200/sp, t=(tms%c)/c, x, lab;
+  if(t<0.18){x=0;lab=0;} else if(t<0.42){x=(t-0.18)/0.24;lab=1;} else if(t<0.76){x=1;lab=1;} else {x=1-(t-0.76)/0.24;lab=0;}
+  x=x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  var L=D.lab||(DEMO[key].lab)||['',''];
+  return demoSVG(key,demoPts(demoLerp(D.k[0],D.k[1],x)),L[lab]);
+}
+function demoHTML(key){
+  return '<div class="demo-box" data-demo="'+key+'">'+demoFrame(key,0)+'</div>'
+    +'<div class="demo-leg"><span style="background:#C96358"></span>jambe avant <span style="background:#8FAE8B;margin-left:10px"></span>jambe arrière</div>';
+}
+var _demoT0=null;
+function demoTick(ts){
+  if(_demoT0==null) _demoT0=ts;
+  var els=document.querySelectorAll('.demo-box');
+  for(var i=0;i<els.length;i++){ if(els[i].offsetParent) els[i].innerHTML=demoFrame(els[i].getAttribute('data-demo'),ts-_demoT0); }
+  requestAnimationFrame(demoTick);
+}
+requestAnimationFrame(demoTick);
+
+// ─────────────────────────────
 // PROGRAMME ÉVOLUTIF (blocs de 8 semaines) + MODE 45 MIN + MACHINE PRISE
 // ─────────────────────────────
 function progStart(){ var v=LS.getItem('prog_start'); if(!v){ v=iso(mondayOf(new Date())); LS.setItem('prog_start',v); } return v; }
@@ -1166,7 +1234,7 @@ function progWeek(){ var s=new Date(progStart()+'T12:00:00'), n=new Date(); n.se
 function phaseOf(w){ var wb=((w-1)%8)+1; return {bloc:Math.floor((w-1)/8)+1, wb:wb, ph:wb<=4?'base':(wb<=7?'force':'deload')}; }
 var PH_L={base:'Base · volume & technique',force:'Force · plus lourd, moins de reps',deload:'Décharge · récupération'};
 function phaseTx(ex,P0){
-  var e=Object.assign({},ex); if(ex.duration) return e;
+  var e=Object.assign({},ex); if(ex.duration||ex.mob) return e;
   var m=ex.s.match(/^(\d+)×(\d+)(?:-(\d+))?(.*)$/); if(!m) return e;
   var n=+m[1], lo=+m[2], hi=m[3]?+m[3]:null, rest=m[4];
   if(P0.ph==='deload'){ n=Math.max(2,n-1); e.pnote='🌿 Décharge : 1 série de moins, charges −10 %, garde 3 reps en réserve.'; }
@@ -1175,9 +1243,9 @@ function phaseTx(ex,P0){
   e.s=n+'×'+lo+(hi?'-'+hi:'')+rest; return e;
 }
 var EXPRESS={
-  lundi:['l1','l5','l2','vl'], mardi:['m0','m7','m8','m5','m9','vm'], mercredi:['rp1','v6'],
-  jeudi:['j1','j7','j2s','vj'], vendredi:['m2','m3','v4','v3','vv'], samedi:['s1','s6','s7','w1','vs'],
-  dimanche:['w5','w6','w7'], dosComplet:['m0','m2','m7','m8'], c1:['l1','j1','m0','l2','m8'], c2:['j7','j2s','m1','j9','m5']
+  lundi:['l1','l3','l2','m8','vl'], mardi:['m0','m1','m7','m8','m9','vm'], mercredi:['rp1','v6'],
+  jeudi:['j1','j7','j2s','vj'], samedi:['s1','s3','s8','s7','vs'],
+  dimanche:['ge0','ge4','ge5','ge8'], c1:['l1','j1','m0','l2','m8'], c2:['j7','j2s','m1','j9','m5']
 };
 function xpOn(){ return LS.getItem('express')==='1'; }
 function toggleExpress(){ LS.setItem('express',xpOn()?'0':'1'); openDay(curDay,true); showToast(xpOn()?'⚡ Mode 45 min activé':'Séance complète'); }
@@ -1222,6 +1290,7 @@ var ALT={
   s3:'Abduction avec mini-band',
   s4:'12 min vélo ou rameur : 40 s à fond / 20 s cool',
   s7:'Élévations latérales à l\'élastique',
+  s8:'Tirage vertical prise large, ou tractions prise neutre assistées',
   w1:'Superman au sol, pause 2 s en haut'
 };
 function altHTML(id){ if(!ALT[id]) return ''; return '<button class="yt-edit" style="flex:1" onclick="var a=document.getElementById(\'alt-'+id+'\');a.style.display=a.style.display===\'block\'?\'none\':\'block\'">🔄 Machine prise ?</button>'; }
@@ -1266,14 +1335,14 @@ function lastHTML(id){
 function useTarget(id,kg){ var i=document.getElementById('c_'+id); if(!i) return; i.value=kgs(kg); sv('c_'+id,i.value); refreshCalc(id); showToast('Charge du jour : '+kgs(kg)+' kg'); }
 function histTxt(id){ var h=histGet(id).slice(-8); return h.length>1?'<div class="suivi-ex-date">📈 '+h.slice(-5).map(function(x){return kgs(x.kg);}).join(' → ')+' kg'+spark(h.map(function(x){return x.kg;}))+'</div>':''; }
 var PLANS = {
-  A:{name:'Plan A · Semaine idéale', desc:'5 séances + RPM. Quand ton planning est normal.', days:[
-    ['lundi','Lundi','~50 min'],['mardi','Mardi','~50 min'],['mercredi','Mercredi','RPM 45 min + 10 min'],
-    ['jeudi','Jeudi','~50 min'],['vendredi','Vendredi','~50 min'],['samedi','Samedi','~45 min'],['dimanche','Dimanche','15 min']]},
-  B:{name:'Plan B · Semaine chargée', desc:'3 séances + RPM. Fessiers 2×, dos 1×.', days:[
-    ['lundi','Jour 1 (ex. lundi)','~50 min'],['dosComplet','Jour 2 (ex. mardi)','~50 min'],['mercredi','Jour 3 (ex. mercredi)','RPM 45 min + 10 min'],
-    ['jeudi','Jour 4 (ex. jeudi)','~50 min'],['dimanche','Dimanche','15 min']]},
+  A:{name:'Plan A · Semaine normale', desc:'4 séances muscu + 1 ou 2 RPM (au moins 1) + souplesse le dimanche. Vendredi = libre (ou 2e RPM).', days:[
+    ['lundi','Lundi','~55 min'],['mardi','Mardi','~50 min'],['mercredi','Mercredi','RPM 45 min + 10 min'],
+    ['jeudi','Jeudi','~55 min'],['samedi','Samedi','~45 min, après le RPM XL si tu le fais'],['dimanche','Dimanche','25 min à la maison']]},
+  B:{name:'Plan B · Semaine chargée', desc:'3 séances + 1 RPM. Fessiers 2×, haut du corps 1×.', days:[
+    ['lundi','Jour 1 (ex. lundi)','~55 min'],['mardi','Jour 2 (ex. mardi)','~50 min'],['mercredi','Jour 3 (ex. mercredi)','RPM 45 min + 10 min'],
+    ['jeudi','Jour 4 (ex. jeudi)','~55 min'],['dimanche','Dimanche','25 min à la maison']]},
   C:{name:'Plan C · Semaine chaotique', desc:'2 séances + RPM. Ton minimum NON négociable.', days:[
-    ['c1','Séance 1 (ex. lundi)','45-50 min'],['mercredi','RPM (ex. mercredi)','45 min + 10 min'],['c2','Séance 2 (ex. jeudi)','45-50 min'],['dimanche','Dimanche','15 min']]}
+    ['c1','Séance 1 (ex. lundi)','45-50 min'],['mercredi','RPM (ex. mercredi)','45 min + 10 min'],['c2','Séance 2 (ex. jeudi)','45-50 min'],['dimanche','Dimanche','25 min (ou 10 min en mode 45 min)']]}
 };
 var curPlan='A';
 try{ curPlan=LS.getItem('plan')||'A'; }catch(e){}
@@ -1378,7 +1447,7 @@ function openDay(day,keep){
       // ── SÉRIE NORMALE ──
       var block=document.createElement('div');
       block.className='norm-block';
-      block.innerHTML='<div class="norm-header">⬜ SÉRIE NORMALE — '+nSets(ex)+' séries · repose-toi entre chaque</div>';
+      block.innerHTML='<div class="norm-header">'+(ex.mob?'🧘 SOUPLESSE — '+(ex.duration?'enchaîne les postures, respire':'tiens la posture, respire, jamais de douleur vive'):'⬜ SÉRIE NORMALE — '+nSets(ex)+' séries · repose-toi entre chaque')+'</div>';
       block.appendChild(buildCard(ex,num,exList.length)); num++;
       body.appendChild(block);
       if(ex.rm) calc1rm(ex.id);
@@ -1422,9 +1491,9 @@ function buildCard(ex, num, total, abLabel){
   var restHTML='';
   if(ex.rest>0){
     var rl=ex.rest>=60?(Math.floor(ex.rest/60)+' min'+(ex.rest%60?' '+(ex.rest%60):'')):ex.rest+' sec';
-    restHTML='<button class="rest-btn" id="rbtn-'+ex.id+'" onclick="startRest(\''+ex.id+'\','+ex.rest+')">⏱ Repos '+rl+'</button>'
+    restHTML='<button class="rest-btn" id="rbtn-'+ex.id+'" onclick="startRest(\''+ex.id+'\','+ex.rest+')">'+(ex.hold?'⏱ Chrono tenue ':'⏱ Repos ')+rl+'</button>'
       +'<div class="rest-display" id="rd-'+ex.id+'">'
-      +'<div class="rest-lbl">Temps de repos</div>'
+      +'<div class="rest-lbl">'+(ex.hold?'Tiens la posture':'Temps de repos')+'</div>'
       +'<div class="rest-count" id="rc-'+ex.id+'">--</div>'
       +'<div class="rest-bar-wrap"><div class="rest-bar-fill" id="rb-'+ex.id+'" style="width:100%"></div></div>'
       +'<button class="pause-btn" id="pb-'+ex.id+'" onclick="togglePause(\''+ex.id+'\')">⏸ Pause</button>'
@@ -1439,6 +1508,7 @@ function buildCard(ex, num, total, abLabel){
       +'<div class="ex-info">'
         +'<div class="ex-name">'+ex.n+badges+'</div>'
         +'<div class="ex-sets">'+ex.s+'</div>'
+        +(ex.demo ? demoHTML(ex.demo) : '')
         +'<div class="ex-tip">"'+ex.tip+'"</div>'
         +(ex.pnote ? '<div class="ex-note">'+ex.pnote+'</div>' : '')
         +(ex.note ? '<div class="ex-note">'+ex.note+'</div>' : '')
@@ -1478,6 +1548,7 @@ function buildCard(ex, num, total, abLabel){
       +durationHTML
       +restHTML
     +'</div>';
+  if(ex.mob){ ['.charges-grid','.last-box','.test-section'].forEach(function(s){ var n=card.querySelector(s); if(n) n.remove(); }); }
   return card;
 }
 
@@ -1780,7 +1851,7 @@ function buildSuivi(){
     var card=document.createElement('div');
     card.className='suivi-day-card';
     var rows='';
-    d.ex.forEach(function(ex){
+    d.ex.forEach(function(ex){ if(ex.mob) return;
       var c=LS.getItem('c_'+ex.id)||'';
       var tc=LS.getItem('tc_'+ex.id)||'';
       var tr=LS.getItem('tr_'+ex.id)||'';
@@ -1812,7 +1883,30 @@ function buildSuivi(){
 // NUTRITION & MENSURATIONS
 // ─────────────────────────────
 function goNutri(){ renderNutriPlans(); show('p-nutri'); }
-function goMens(){ buildMens(); show('p-mens'); }
+function goMens(){ buildMens(); show('p-mens'); santePull(); }
+// ─── Poids Apple Santé (envoyé chaque jour par le Raccourci iPhone → serveur → ici)
+function santeRows(){ try{ return JSON.parse(LS.getItem('sante_cache')||'[]')||[]; }catch(e){ return []; } }
+function santePull(){ if(typeof jsTok!=='function'||!jsTok()) return;
+  jsPost({op:'sante_pull'}).then(function(r){ if(!r||!r.rows) return; try{ LS.setItem('sante_cache',JSON.stringify(r.rows)); }catch(e){}
+    var p=document.getElementById('p-mens'); if(p&&p.classList.contains('active')) buildMens(); }).catch(function(){}); }
+function santeCard(){
+  var rows=santeRows().filter(function(r){return r.poids!=null;});
+  var h='<div class="x-card"><div class="x-entry-h">⚖️ Mon poids · Apple Santé</div>';
+  if(!rows.length) return h+'<p class="x-small">En attente de ta balance : dès que ton Raccourci iPhone tourne, ton poids arrive ici tout seul, chaque jour.</p></div>';
+  var T=function(d){return new Date(d+'T12:00:00').getTime();};
+  var pts=rows.map(function(r){return {d:r.d,v:Number(r.poids)};}).slice(-120);
+  var avg=pts.map(function(p){ var w=pts.filter(function(q){return T(q.d)<=T(p.d)&&T(q.d)>T(p.d)-7*864e5;});
+    return {d:p.d,v:Math.round(w.reduce(function(s,q){return s+q.v;},0)/w.length*10)/10}; });
+  var last=pts[pts.length-1], la=avg[avg.length-1], old=avg.filter(function(a){return T(a.d)<=T(last.d)-28*864e5;}).pop();
+  var tr=old?Math.round((la.v-old.v)*10)/10:null;
+  var k=function(t,v,s){return '<div class="sante-k"><span>'+t+'</span><b>'+v+'</b><span>'+s+'</span></div>';};
+  return h+'<div style="display:flex;gap:7px;margin-bottom:10px">'
+    +k('Dernière pesée',num(last.v)+' kg',fdate(last.d))
+    +k('Moyenne 7 jours',num(la.v)+' kg','ta vraie tendance')
+    +k('Sur 4 semaines',tr==null?'—':(tr>0?'+':'')+num(tr)+' kg',tr==null?'pas encore assez de recul':'vs 4 sem. avant')
+    +'</div>'+lineChart(pts,'kg',avg)
+    +'<p class="x-small" style="margin-top:8px">Points = tes pesées · ligne = moyenne 7 jours. Le poids bouge de ±1 kg d\'un jour à l\'autre (eau, sel, cycle) : suis la ligne, et surtout ton <b>tour de taille</b> plus bas. En prenant des fessiers, la taille peut baisser sans que le poids bouge.</p></div>';
+}
 
 // ─────────────────────────────
 // PROJET BÉBÉ (prépa grossesse 24 mois)
@@ -1900,7 +1994,7 @@ function fdate(iso){ var p=iso.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
 function dif(a,b){ if(a==null||b==null||a===''||b==='') return ''; var v=Math.round((a-b)*10)/10; if(v===0) return '<span>=</span>'; return '<span class="'+(v>0?'x-up':'x-down')+'">'+(v>0?'+':'')+String(v).replace('.',',')+'</span>'; }
 function num(v){ return (v===undefined||v===null||v==='')?'—':String(v).replace('.',','); }
 // ─── Courbes (SVG simple, sans bibliothèque)
-function lineChart(pts,unit){ // pts = [{d:'2026-07-04', v:63}, …]
+function lineChart(pts,unit,avg){ // pts = [{d:'2026-07-04', v:63}, …]
   var W=330,H=170,pl=38,pr=12,pt=14,pb=26;
   if(!pts.length) return '<p class="x-small">Pas encore de mesure.</p>';
   var vs=pts.map(function(p){return p.v;}), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs);
@@ -1908,10 +2002,10 @@ function lineChart(pts,unit){ // pts = [{d:'2026-07-04', v:63}, …]
   var t0=new Date(pts[0].d+'T12:00:00').getTime(), t1=new Date(pts[pts.length-1].d+'T12:00:00').getTime(), span=Math.max(t1-t0,1);
   function X(p,i){return pl+(pts.length===1?(W-pl-pr)/2:((new Date(p.d+'T12:00:00').getTime()-t0)/span)*(W-pl-pr));}
   function Y(v){return pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);}
-  var line=pts.map(function(p,i){return (i?'L':'M')+X(p,i).toFixed(1)+' '+Y(p.v).toFixed(1);}).join(' ');
+  var lp=avg||pts, line=lp.map(function(p,i){return (i?'L':'M')+X(p,i).toFixed(1)+' '+Y(p.v).toFixed(1);}).join(' ');
   var g='';[0,0.5,1].forEach(function(f){var v=mn+(mx-mn)*f,y=Y(v);g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#EDE8E4"/><text x="'+(pl-6)+'" y="'+(y+3)+'" font-size="10" fill="#8B7B76" text-anchor="end">'+String(Math.round(v*10)/10).replace('.',',')+'</text>';});
-  var dots=pts.map(function(p,i){return '<circle cx="'+X(p,i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'" fill="#C96358"/>';}).join('');
-  var last=pts[pts.length-1], lx=X(last,pts.length-1), anc=lx>W-50?'end':'middle';
+  var dots=pts.map(function(p,i){return '<circle cx="'+X(p,i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(avg?2.6:(i===pts.length-1?5:3.5))+'" fill="#C96358"'+(avg?' fill-opacity=".35"':'')+'/>';}).join('');
+  var last=avg?avg[avg.length-1]:pts[pts.length-1], lx=X(last,pts.length-1), anc=lx>W-50?'end':'middle';
   var lab='<text x="'+lx.toFixed(1)+'" y="'+(Y(last.v)-10).toFixed(1)+'" font-size="11" font-weight="700" fill="#1A0D08" text-anchor="'+anc+'">'+String(last.v).replace('.',',')+' '+(unit||'')+'</text>';
   var d0=pts[0].d.split('-'), d1=last.d.split('-');
   var ax='<text x="'+pl+'" y="'+(H-6)+'" font-size="10" fill="#8B7B76">'+d0[2]+'/'+d0[1]+'</text>'+(pts.length>1?'<text x="'+(W-pr)+'" y="'+(H-6)+'" font-size="10" fill="#8B7B76" text-anchor="end">'+d1[2]+'/'+d1[1]+'</text>':'');
@@ -1947,7 +2041,7 @@ function buildMens(){
   var mf=MF.filter(function(m){return m[0]===mChart;})[0]||MF[0];
   var chart='<div class="x-card"><div class="x-entry-h">📈 Ma courbe</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">'+chips+'</div>'
     +lineChart(series(mChart).map(function(e){return {d:e.date,v:Number(e[mChart])};}),mf[2])+'</div>';
-  document.getElementById('mens-evo').innerHTML=chart+t;
+  document.getElementById('mens-evo').innerHTML=santeCard()+chart+t;
   // history (newest first)
   var hh='';
   d.slice().reverse().forEach(function(e){
@@ -1982,22 +2076,21 @@ function delMens(date){
 // ─────────────────────────────
 var MISS = {
   lundi:{t:'Lundi · Fessiers LOURD', r:'C\'est ta séance la plus importante : on la sauve.', steps:[
-    'Tu peux mardi → fais <b>Fessiers LOURD mardi</b>, et décale : Dos largeur mercredi (RPM supprimé cette semaine ou gardé en fin de séance 20 min).',
-    'Tu ne peux pas décaler → <b>samedi, remplace « Fessiers pump » par « Fessiers LOURD »</b>.'], go:['lundi']},
-  mardi:{t:'Mardi · Dos LARGEUR', r:'On regroupe tout le dos sur une seule séance.', steps:[
-    '<b>Vendredi, fais « Dos complet »</b> à la place de « Dos épaisseur » (largeur + épaisseur + épaules en 50 min).'], go:['dosComplet']},
-  mercredi:{t:'Mercredi · RPM', r:'Le cardio est le moins prioritaire : on ne décale rien.', steps:[
-    'Ajoute <b>20 min de rameur ou vélo</b> à la fin de ta séance de samedi.',
-    'Fais le <b>gainage (vacuum, dead bug, Pallof) 10 min à la maison</b> quand tu peux.',
-    'Et vise tes 8 000-10 000 pas ce jour-là.'], go:['mercredi']},
-  jeudi:{t:'Jeudi · Ischios + fessiers volume', r:'Deuxième séance fessiers : on la garde, samedi saute.', steps:[
-    'Tu peux vendredi → <b>Ischios + fessiers volume vendredi</b>, et <b>Dos épaisseur samedi</b> (la séance pump saute cette semaine).',
-    'Tu ne peux pas → <b>samedi, remplace « Fessiers pump » par « Ischios + fessiers volume »</b>.'], go:['jeudi']},
-  vendredi:{t:'Vendredi · Dos ÉPAISSEUR', r:'On combine fessiers et dos samedi.', steps:[
-    '<b>Samedi, fais « Fessiers + Dos B »</b> à la place de « Fessiers pump » : tu gardes 3 stimuli fessiers et 2 dos dans la semaine.'], go:['c2']},
-  samedi:{t:'Samedi · Fessiers pump', r:'Aucun rattrapage nécessaire.', steps:[
-    'C\'est la séance la moins prioritaire : tu as déjà eu 2 séances fessiers et 2 dos. On passe.',
-    'Bonus si tu as 15 min dimanche : 3 × 20 pont fessier + 3 × 20 abduction élastique à la maison.'], go:[]},
+    'Tu peux mardi → fais <b>Fessiers LOURD mardi</b>, et le <b>Haut du corps vendredi</b> (ton jour libre).',
+    'Tu ne peux pas décaler → <b>samedi, remplace « Fessiers haut » par « Fessiers LOURD »</b> (garde les élévations latérales à la fin).'], go:['lundi']},
+  mardi:{t:'Mardi · Haut du corps', r:'Ton dos large et tes épaules : on les case vendredi.', steps:[
+    'Fais le <b>Haut du corps vendredi</b> (ton jour libre).',
+    'Vendredi impossible → <b>samedi, fais « Fessiers + Dos B »</b> à la place de « Fessiers haut ».'], go:['mardi','c2']},
+  mercredi:{t:'Mercredi · RPM', r:'C\'est ton RPM minimum de la semaine : on le rattrape.', steps:[
+    'Réserve un autre RPM cette semaine : <b>vendredi</b> ou le <b>RPM XL du samedi</b>.',
+    'Aucun RPM possible → <b>25 min de rameur ou de marche inclinée</b> à la fin de ta séance de samedi, et vise 10 000 pas.',
+    'Gainage (vacuum, dead bug, Pallof) 10 min à la maison quand tu peux.'], go:['mercredi']},
+  jeudi:{t:'Jeudi · Ischios + fessiers volume', r:'Deuxième séance fessiers : on la garde.', steps:[
+    'Tu peux vendredi → <b>Ischios + fessiers volume vendredi</b>, samedi reste comme prévu.',
+    'Tu ne peux pas → <b>samedi, remplace « Fessiers haut » par « Ischios + fessiers volume »</b> (garde les élévations latérales).'], go:['jeudi']},
+  samedi:{t:'Samedi · Fessiers haut', r:'La moins prioritaire : tu as déjà eu 2 séances fessiers et le haut du corps.', steps:[
+    'Tu peux dimanche matin → fais-la dimanche, puis ta souplesse.',
+    'Sinon on passe. Bonus 15 min à la maison : 3 × 20 pont fessier + 3 × 20 abduction élastique.'], go:['samedi']},
   deux:{t:'J\'en ai raté 2 (ou plus) cette semaine', r:'On ne court pas après : on sécurise l\'essentiel.', steps:[
     'Passe en <b>Plan C</b> pour le reste de la semaine : <b>Fessiers + Dos A</b>, puis <b>Fessiers + Dos B</b> au moins 48 h après.',
     'Si tu as déjà fait Fessiers LOURD cette semaine, commence directement par Fessiers + Dos B.',
@@ -2005,18 +2098,17 @@ var MISS = {
 };
 // Consigne directe pour le lendemain quand la séance du jour saute (Plan A)
 var MISS_DEMAIN={
-  lundi:{d:'<b>Demain (mardi) : Fessiers LOURD</b> à la place du dos. Dos largeur mercredi (RPM gardé 20 min en fin de séance, ou supprimé cette semaine).',go:'lundi'},
-  mardi:{d:'<b>Demain (mercredi) : RPM comme prévu.</b> Vendredi : <b>Dos complet</b> à la place de Dos épaisseur.',go:'mercredi'},
-  mercredi:{d:'<b>Demain (jeudi) : Ischios + fessiers volume, comme prévu.</b> Samedi : +20 min de rameur ou vélo en fin de séance. Gainage 10 min à la maison quand tu peux.',go:'jeudi'},
-  jeudi:{d:'<b>Demain (vendredi) : Ischios + fessiers volume</b> à la place du dos. Samedi : Dos épaisseur (la séance pump saute).',go:'jeudi'},
-  vendredi:{d:'<b>Demain (samedi) : Fessiers + Dos B</b> à la place de Fessiers pump.',go:'c2'},
-  samedi:{d:'<b>Rien à rattraper</b> : tu as déjà eu 2 séances fessiers et 2 dos. Bonus dimanche si tu as 15 min : 3 × 20 pont fessier + 3 × 20 abduction élastique.',go:null},
+  lundi:{d:'<b>Demain (mardi) : Fessiers LOURD</b> à la place du haut du corps. <b>Haut du corps vendredi</b> (ton jour libre).',go:'lundi'},
+  mardi:{d:'<b>Demain (mercredi) : RPM comme prévu.</b> <b>Vendredi : Haut du corps</b> (ton jour libre).',go:'mercredi'},
+  mercredi:{d:'<b>Demain (jeudi) : Ischios + fessiers volume, comme prévu.</b> Ton RPM minimum : rattrape-le vendredi ou au RPM XL de samedi.',go:'jeudi'},
+  jeudi:{d:'<b>Demain (vendredi) : Ischios + fessiers volume.</b> Samedi reste comme prévu.',go:'jeudi'},
+  samedi:{d:'<b>Rien d\'obligatoire</b> : tu as déjà eu 2 séances fessiers et le haut du corps. Dimanche matin possible → fais-la avant ta souplesse.',go:null},
   deux:{d:'<b>2 séances ratées cette semaine → Plan C jusqu\'à dimanche</b> : Fessiers + Dos A, puis Fessiers + Dos B au moins 48 h après. Jamais 2 séances le même jour.',go:'c1'}
 };
 var JKEY=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 // Séances ratées (bouton « Non, repos ») de la semaine en cours, lundi → samedi
 function missedThisWeek(){var m=mondayOf(new Date()),out=[],all=jAll();
-  for(var i=0;i<6;i++){var d=new Date(m);d.setDate(m.getDate()+i);var k=iso(d);if(all[k]&&all[k].train===false) out.push(k);}return out;}
+  for(var i=0;i<6;i++){if(i===4) continue;var d=new Date(m);d.setDate(m.getDate()+i);var k=iso(d);if(all[k]&&all[k].train===false) out.push(k);}return out;}
 // Rattrapage à appliquer pour un jour raté donné (ou le cas « 2 ratées »)
 function catchUp(dt){
   var miss=missedThisWeek(), w=new Date(dt+'T12:00:00').getDay(), today=iso(new Date());
@@ -2026,7 +2118,7 @@ function catchUp(dt){
   return dt===today?{t:'Séance ratée : '+M.t,d:D.d,go:D.go,steps:[]}:{t:'Séance ratée : '+M.t,d:M.r,go:M.go[0]||null,steps:M.steps};
 }
 function showMissAlert(dt){
-  var w=new Date(dt+'T12:00:00').getDay(); if(w===0) return; // dimanche = repos prévu
+  var w=new Date(dt+'T12:00:00').getDay(); if(w===0||w===5) return; // dimanche = souplesse, vendredi = jour libre
   var mon=mondayOf(new Date()); if(new Date(dt+'T12:00:00')<mon) return; // semaine passée : rien à rattraper
   var c=catchUp(dt), g=goalFor(dt), el=document.getElementById('miss-alert-b');
   el.innerHTML='<div style="font-size:1.1rem;font-weight:800">⚠️ '+c.t+'</div>'
@@ -2452,7 +2544,7 @@ function jsFlush(){var ks=Object.keys(jsPending);if(!ks.length||!jsTok()) return
   return jsPost({op:'push',days:days}).then(function(){ks.forEach(function(k){delete jsPending[k];});jsSavePending();}).catch(function(){});}
 // ─── Synchro des charges, mensurations, réglages… (tout sauf le journal, qui a sa propre synchro).
 //     Stocké sur le serveur dans une ligne spéciale (date 2000-01-01), le plus récent gagne.
-var KV_DAY='2000-01-01', KV_SKIP=/^(journal|js_tok|js_pending|ctx0|bk_last|kv_.*|push_.*)$/, kvApplying=false, kvTimer=null;
+var KV_DAY='2000-01-01', KV_SKIP=/^(journal|js_tok|js_pending|ctx0|bk_last|sante_cache|kv_.*|push_.*)$/, kvApplying=false, kvTimer=null;
 var kvSI=Storage.prototype.setItem, kvRI=Storage.prototype.removeItem;
 function kvRaw(k,v){try{kvSI.call(window.localStorage,k,String(v));}catch(e){}}
 function kvTs(k){try{return Number(window.localStorage.getItem(k))||0;}catch(e){return 0;}}
@@ -2487,15 +2579,15 @@ function jsBanner(bad){var old=document.getElementById('js-bn');if(old) old.remo
   b.onclick=function(){var v=(prompt('Colle ton code de synchro :')||'').trim();if(!v) return;jsKeep(v);b.remove();showToast('Synchro activée ✓');var a=jAll();Object.keys(a).forEach(function(k){jsPending[k]=1;});jsPull();};
   var app=document.getElementById('app');if(app) app.insertBefore(b,app.firstChild);}
 try{jsPending=JSON.parse(LS.getItem('js_pending')||'{}')||{};}catch(e){jsPending={};}
-document.addEventListener('DOMContentLoaded',function(){jsBanner(false);setTimeout(jsPull,300);});
+document.addEventListener('DOMContentLoaded',function(){jsBanner(false);setTimeout(jsPull,300);setTimeout(santePull,1200);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible') jsPull();});
 window.addEventListener('online',jsPull);
 // Au retour dans l'appli : rafraîchir le rappel du jour (et le journal s'il est ouvert)
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible') return;
   try{renderToday();}catch(e){}
   try{var p=document.getElementById('p-journal');if(p&&p.classList.contains('active')) renderJournal();}catch(e){}});
-// Jour d'entraînement : choisi avec le bouton Oui / Non ; sinon par défaut lun→sam = séance, dimanche = repos.
-function isTrain(d){var t=(jAll()[d]||{}).train;return t==null?new Date(d+'T12:00:00').getDay()!==0:!!t;}
+// Jour d'entraînement : choisi avec le bouton Oui / Non ; sinon par défaut lun, mar, mer, jeu, sam = séance ; vendredi et dimanche = repos.
+function isTrain(d){var t=(jAll()[d]||{}).train;return t==null?[0,5].indexOf(new Date(d+'T12:00:00').getDay())<0:!!t;}
 // Cheat meal : 1 par semaine, +600 kcal (≈ +90 g glucides, +27 g lipides). Samedi par défaut, déplaçable.
 function cheatAdd(){return {k:600,c:90,f:27};} // fonction (et non var) : utilisable dès l'affichage de l'accueil
 function cheatKey(d){return 'cheat_'+iso(mondayOf(new Date(d+'T12:00:00')));}
@@ -2905,15 +2997,15 @@ function coShare(){var st=ld(coKey(),{c:{},x:[]}),last='',t='🛒 Courses semain
 // AGENDA — planification semaine par semaine (.ics sans répétition)
 // ─────────────────────────────
 var JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-var AG_SESS=[['','— Repos / rien —'],['lundi','💪 Fessiers LOURD'],['mardi','🏋️ Dos LARGEUR + épaules'],['mercredi','🚴‍♀️ RPM + gainage'],['jeudi','🍑 Ischios + fessiers volume'],['vendredi','✨ Dos ÉPAISSEUR + posture'],['samedi','🔥 Fessiers pump + métabolique'],['dosComplet','🏋️ Dos complet (plan B)'],['c1','⚡ Fessiers + Dos A (plan C)'],['c2','🔥 Fessiers + Dos B (plan C)'],['dimanche','🌿 Posture 10 min']];
-var AG_PRE={A:['','lundi','mardi','mercredi','jeudi','vendredi','samedi'],B:['','lundi','dosComplet','mercredi','jeudi','',''],C:['','c1','','mercredi','c2','','']};
-var AG_DUR={'':60,dimanche:10};
+var AG_SESS=[['','— Repos / rien —'],['lundi','💪 Fessiers LOURD + grand écart'],['mardi','🏋️ Haut du corps · dos large + épaules'],['mercredi','🚴‍♀️ RPM + gainage'],['jeudi','🍑 Ischios + fessiers volume + grand écart'],['samedi','🔥 Fessiers haut + dos + épaules'],['c1','⚡ Fessiers + Dos A (plan C)'],['c2','🔥 Fessiers + Dos B (plan C)'],['dimanche','🧘‍♀️ Souplesse grand écart']];
+var AG_PRE={A:['dimanche','lundi','mardi','mercredi','jeudi','','samedi'],B:['dimanche','lundi','mardi','mercredi','jeudi','',''],C:['dimanche','c1','','mercredi','c2','','']};
+var AG_DUR={'':60,dimanche:30};
 var agMon=null, agRows=null;
 function mondayOf(d){var m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m;}
 function agKey(){return 'ag_'+iso(agMon);}
 function agDefaultRows(pre){var last=ld('ag_last',{});return [1,2,3,4,5,6,0].map(function(dow){var k=AG_PRE[pre||'A'][dow]||'';var lt=last[k]||{};return {dow:dow,k:k,t:lt.t||(dow===3?'19:00':(dow===6?'10:00':'09:00')),dur:lt.dur||(AG_DUR[k]||60)};});}
 function goAgenda(){ if(!agMon){ var n=new Date(); agMon=mondayOf(n); if(n.getDay()===0||n.getDay()===6){agMon.setDate(agMon.getDate()+7);} } agLoad(); renderAgenda(); show('p-agenda'); }
-function agLoad(){ agRows=ld(agKey(),null)||agDefaultRows(curPlan||'A'); }
+function agLoad(){ agRows=ld(agKey(),null)||agDefaultRows(curPlan||'A'); agRows.forEach(function(r){ if(r.k&&!P[r.k]) r.k=''; }); } // anciennes séances (vendredi, dos complet) retirées
 function agStore(){ sd(agKey(),agRows); var last=ld('ag_last',{}); agRows.forEach(function(r){ if(r.k) last[r.k]={t:r.t,dur:r.dur}; }); sd('ag_last',last); }
 function renderAgenda(){
   var thisMon=mondayOf(new Date()), h='';
@@ -2924,13 +3016,13 @@ function renderAgenda(){
   var today=new Date(); today.setHours(0,0,0,0), L='';
   agRows.forEach(function(r,i){ var d=new Date(agMon); d.setDate(agMon.getDate()+((r.dow+6)%7)); var past=d<today;
     L+='<div class="ag-row'+(r.k?'':' off')+(past?' ag-past':'')+'"><div class="ag-row-h"><b>'+JN[r.dow]+' '+d.getDate()+'/'+(d.getMonth()+1)+'</b>'+(past?'<span>passé</span>':'')+'</div><div class="ag-row-f">'
-      +'<select class="x-in" onchange="agRows['+i+'].k=this.value;if(this.value===\'dimanche\')agRows['+i+'].dur=10;agStore();renderAgenda()">'+AG_SESS.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===r.k?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
+      +'<select class="x-in" onchange="agRows['+i+'].k=this.value;if(this.value===\'dimanche\')agRows['+i+'].dur=30;agStore();renderAgenda()">'+AG_SESS.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===r.k?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
       +'<input type="time" class="x-in" value="'+r.t+'" onchange="agRows['+i+'].t=this.value;agStore();agSum()">'
       +'<select class="x-in ag-dur" onchange="agRows['+i+'].dur=+this.value;agStore();agSum()">'+[10,30,45,60,75,90].map(function(m){return '<option value="'+m+'"'+(m==r.dur?' selected':'')+'>'+(m<60?m+' min':(m===60?'1 h':('1 h '+(m-60))))+'</option>';}).join('')+'</select></div></div>'; });
   document.getElementById('ag-list').innerHTML=L; agSum();
 }
 function agSum(){ var n=agRows.filter(function(r){return r.k&&r.k!=='dimanche'&&r.k!=='mercredi';}).length, rpm=agRows.some(function(r){return r.k==='mercredi';});
-  var fes=agRows.filter(function(r){return ['lundi','jeudi','samedi','c1','c2'].indexOf(r.k)>=0;}).length, dos=agRows.filter(function(r){return ['mardi','vendredi','dosComplet','c1','c2'].indexOf(r.k)>=0;}).length;
+  var fes=agRows.filter(function(r){return ['lundi','jeudi','samedi','c1','c2'].indexOf(r.k)>=0;}).length, dos=agRows.filter(function(r){return ['mardi','samedi','c1','c2'].indexOf(r.k)>=0;}).length;
   var dup={}, warn=''; agRows.forEach(function(r){ if(r.k&&r.k!=='dimanche'){dup[r.k]=(dup[r.k]||0)+1;} }); Object.keys(dup).forEach(function(k){ if(dup[k]>1) warn=' ⚠️ Une séance est placée 2 fois.'; });
   document.getElementById('ag-sum').innerHTML='<b>'+n+' séance(s) muscu'+(rpm?' + RPM':'')+'</b> · fessiers ×'+fes+' · dos ×'+dos+(n<2?' · <span style="color:#c2410c">minimum Plan C = 2 séances + RPM</span>':'')+warn; }
 function icsEsc(t){ return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
