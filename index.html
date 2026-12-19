@@ -1072,10 +1072,11 @@ var P = {
     ]
   },
   mercredi: {
-    emoji:'🚴‍♀️', label:'Mercredi', sub:'RPM · Taille · Gainage',
+    emoji:'🚴‍♀️', label:'Mercredi', sub:'RPM · Taille · Gainage + roue abdo',
     ex:[
       {id:'rp1',n:'Cours RPM (vélo indoor)',                          s:'45 minutes', tip:'Intensité modérée à haute : tu peux dire quelques mots, pas une phrase entière. Si tu le rates, remplace par 30 min de rameur ou de marche inclinée.', rest:0, duration:2700},
       {id:'v6',n:'Vacuum abdominal (Vacuum)',                         s:'3×30s',      tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court. Le transverse = ta ceinture naturelle.', rest:45},
+      {id:'me_rw',n:'Roue abdominale à genoux (élastique d\'assistance)', s:'3×8-10', band:true, demo:'abwheel', tip:'À genoux sur un coussin, fesses serrées, bassin rentré. Roule devant aussi loin que tu restes gainée SANS creuser le bas du dos, expire et reviens : l\'élastique t\'aide au retour. Progression : tu roules plus loin, puis tu prends un élastique plus souple. Si ton ventre fait un dôme au milieu, raccourcis. Ventre plat et taille serrée sans l\'épaissir, et ta cambrure debout ne bouge pas.', rest:60, note:'🏠 Ta roue est à la maison : fais ce gainage en rentrant du RPM.'},
       {id:'me7',n:'Dead bug',                                         s:'3×10/côté',  tip:'Bas du dos plaqué au sol pendant l\'exercice. Gaine le transverse = taille qui se resserre, sans épaissir. (Ça n\'enlève pas ta cambrure debout.)', rest:45},
       {id:'me8',n:'Pallof press (anti-rotation poulie)',              s:'3×12/côté',  tip:'De profil à la poulie, pousse les bras devant toi et résiste à la rotation. Taille serrée SANS épaissir les obliques.', rest:45},
     ]
@@ -1095,7 +1096,7 @@ var P = {
     ]
   },
   samedi: {
-    emoji:'🔥', label:'Samedi', sub:'Fessiers HAUT (galbe) · Dos large · Épaules · Bras fins',
+    emoji:'🔥', label:'Samedi', sub:'Fessiers HAUT (galbe) · Dos large · Épaules · Bras fins · Pont 8 min',
     ex:[
       {id:'s1',n:'Hip thrust pieds écartés, genoux ouverts',          s:'3×15',       tip:'Pieds plus larges, pointes vers l\'extérieur : plus de haut fessier. Squeeze 2s en haut.', rest:75, rm:'15rm', note:'💡 Dernière série : rest-pause (10s de pause, puis max de reps, 2 fois).'},
       {id:'s6',n:'Pull-through câble (tirage entre les jambes)',     s:'3×15',       tip:'Dos à la poulie basse, corde entre les jambes, hanches loin derrière (étirement ischios), puis pousse les hanches et squeeze 2s. Jonction cuisse-fessier sans charger le dos.', rest:60, rm:'15rm'},
@@ -1106,20 +1107,25 @@ var P = {
       {id:'w1',n:'Hyperextensions lombaires (dos plat)',             s:'3×15',       tip:'Dos PLAT (pas rond comme jeudi), monte jusqu\'à l\'alignement + un léger au-delà contrôlé, pause 2s. Muscles lombaires toniques = cambrure plus marquée et bas du dos plus ferme.', rest:60, super:true},
       {id:'s4',n:'Circuit métabolique : kettlebell swing / rameur / montées de genoux', s:'12 minutes', tip:'⚠️ Seulement si tu n\'as PAS fait de RPM aujourd\'hui. 40s effort / 20s récup, tu enchaînes les 3 en boucle. Swing = poussée de hanches, pas les bras.', rest:0, duration:720},
       {id:'vs',n:'Vacuum abdominal (finisher taille fine)', s:'2×30s', tip:'90 secondes, pas plus : expire tout, rentre le nombril vers la colonne et tiens en respirant court. Pas le temps en salle ? Fais-le le matin à jeun en te brossant les dents.', rest:20},
+      {id:'bkx',n:'Pont express (dos et épaules chauds)', s:'8 minutes', mob:true, demo:'pontx', tip:'Juste après la séance, dos et épaules chauds : chiot mains sur les briques 2×45 s → allongée sur une brique 1 min → 3 ponts de 10 s, épaules au-dessus des poignets. C\'est là que tu gagnes le plus vite sur ton pont. À la salle : briques de la salle, ou mains sur un banc.', rest:0, duration:480},
     ]
   },
   dimanche: {
-    emoji:'🧘‍♀️', label:'Dimanche', sub:'Souplesse · Grand écart avant-arrière · Posture · 25 min à la maison',
+    emoji:'🧘‍♀️', label:'Dimanche', sub:'Souplesse · Grand écart · Pont & cambrure · ~35 min à la maison',
     ex:[
-      {id:'ge0',n:'Échauffement : fentes basses dynamiques', s:'2 minutes', mob:true, demo:'echauf', tip:'Genou arrière au sol, tu avances et recules le bassin doucement, 10 allers-retours par côté. Jamais d\'étirement à froid.', rest:0, duration:120},
-      {id:'ge2',n:'Fente basse (Anjaneyasana)', s:'2×45s/côté', mob:true, demo:'fente', hold:45, tip:'Rentre le coccyx et serre le fessier de la jambe arrière AVANT d\'avancer le bassin : c\'est ce qui étire vraiment le psoas. Bras au-dessus de la tête en fin de tenue.', rest:45},
-      {id:'ge3',n:'Lézard (Utthan Pratapasana)', s:'2×45s/côté', mob:true, demo:'lezard', hold:45, tip:'Pied avant à l\'extérieur des mains, descends sur les avant-bras si ça passe. Hanche avant + psoas de la jambe arrière.', rest:45},
-      {id:'ge4',n:'Couch stretch (genou contre le mur)', s:'2×45s/côté', mob:true, demo:'couch', hold:45, tip:'Genou arrière contre le mur (coussin dessous), tibia le long du mur. Redresse le buste petit à petit en serrant le fessier. Le plus dur… et le plus efficace pour le grand écart avant-arrière. Pas de mur : genou au bord du canapé, tibia sur le dossier.', rest:45},
-      {id:'ge5',n:'Demi-grand écart (Ardha Hanumanasana)', s:'2×45s/côté', mob:true, demo:'demi', hold:45, tip:'Hanche au-dessus du genou arrière, pied avant flex. Bascule le bassin vers l\'avant DOS DROIT, mains sur des blocs. Pas de dos rond : on étire les ischios, pas le bas du dos.', rest:45},
-      {id:'ge6',n:'Contracter-relâcher ischios (PNF)', s:'3 cycles/côté', mob:true, demo:'pnf', tip:'Dans le demi-grand écart : pousse le talon dans le sol 6 s à 50 % sans bouger, relâche, expire et descends un peu plus loin, tiens 20 s. 3 fois par côté. C\'est la technique qui fait gagner le plus vite.', rest:0},
-      {id:'ge7',n:'Pigeon (Eka Pada Rajakapotasana)', s:'2×45s/côté', mob:true, demo:'pigeon', hold:45, tip:'Tibia avant en diagonale, bassin de face, buste long et poitrine ouverte. Hanche et fessier de la jambe avant.', rest:45},
-      {id:'ge8',n:'Grand écart avant-arrière (Hanumanasana) sur blocs', s:'2×45s/côté', mob:true, demo:'split', hold:45, tip:'Bloc ou gros coussin sous le bassin, mains sur des blocs. Hanches de face (la hanche de la jambe arrière avance), pied avant flex, dessus du pied arrière au sol. Baisse le bloc au fil des semaines.', rest:45},
-      {id:'w5',n:'Étirement pectoraux dans l\'encadrement de porte',  s:'2×45s/côté', tip:'Avant-bras contre le montant, coude à hauteur d\'épaule, avance doucement la poitrine. Épaules qui partent en arrière = poitrine ouverte, épaules plus jolies.', rest:0},
+      {id:'ge0',n:'Échauffement : fentes basses dynamiques', s:'2 minutes', mob:true, demo:'echauf', tip:'Genou arrière au sol, tu avances et recules le bassin doucement, 10 allers-retours par côté. Jamais d\'étirement à froid.', rest:0, duration:120, note:'🧱 Sors tes 2 briques, ton élastique de yoga et ton tapis.'},
+      {id:'bk0',n:'Passe-épaules à l\'élastique (Shoulder pass-through)', s:'1 min 30', mob:true, demo:'passe', tip:'Élastique tenu large, bras tendus : tu passes de devant les cuisses à derrière les fesses, lentement, et tu reviens. 10 à 15 passages. Toutes les 2 semaines, rapproche un peu les mains. C\'est ce qui débloque tes épaules pour le pont.', rest:0, duration:90},
+      {id:'ge2',n:'Fente basse (Anjaneyasana)', s:'1×60s/côté', mob:true, demo:'fente', hold:60, tip:'Mains sur tes briques, de chaque côté du pied avant. Rentre le coccyx et serre le fessier de la jambe arrière AVANT d\'avancer le bassin : c\'est ce qui étire vraiment le psoas. Bras au-dessus de la tête sur les 20 dernières secondes.', rest:60},
+      {id:'ge3',n:'Lézard (Utthan Pratapasana)', s:'1×60s/côté', mob:true, demo:'lezard', hold:60, tip:'Pied avant à l\'extérieur des mains, avant-bras posés sur une brique. Quand ça devient facile : brique plus basse, puis avant-bras au sol. Hanche avant + psoas de la jambe arrière.', rest:60},
+      {id:'ge4',n:'Couch stretch (genou contre le mur)', s:'2×45s/côté', mob:true, demo:'couch', hold:45, tip:'Genou arrière contre le mur (coussin dessous), tibia le long du mur. Redresse le buste petit à petit en serrant le fessier. Le plus dur… et le plus efficace pour le grand écart avant-arrière. Pas de mur : en fente basse, élastique autour du pied arrière, tire doucement le talon vers la fesse.', rest:45},
+      {id:'ge5',n:'Demi-grand écart (Ardha Hanumanasana)', s:'2×45s/côté', mob:true, demo:'demi', hold:45, tip:'Hanche au-dessus du genou arrière, pied avant flex, mains sur tes 2 briques (debout au début, puis à plat au fil des semaines). Bascule le bassin vers l\'avant DOS DROIT : on étire les ischios, pas le bas du dos.', rest:45},
+      {id:'ge6',n:'Contracter-relâcher ischios à l\'élastique (PNF)', s:'3 cycles/côté', mob:true, demo:'pnfband', tip:'Allongée sur le dos, élastique autour du pied, jambe tendue vers le plafond, l\'autre tendue au sol. Pousse le pied dans l\'élastique 6 s à 50 % sans bouger, relâche, expire et ramène la jambe plus près, tiens 20 s. 3 fois par côté. Dos et bassin à plat : tout l\'étirement va dans les ischios. C\'est la technique qui fait gagner le plus vite.', rest:0},
+      {id:'ge7',n:'Pigeon (Eka Pada Rajakapotasana)', s:'2×45s/côté', mob:true, demo:'pigeon', hold:45, tip:'Tibia avant en diagonale, bassin de face, buste long et poitrine ouverte. Si ton bassin penche du côté de la jambe avant, glisse une brique sous la fesse : bassin droit = étirement efficace.', rest:45},
+      {id:'ge8',n:'Grand écart avant-arrière (Hanumanasana) sur brique', s:'2×45s/côté', mob:true, demo:'split', hold:45, tip:'Une brique sous le bassin : debout au début, puis sur la tranche, puis à plat, puis plus rien. L\'autre brique sous une main si besoin. Hanches de face (la hanche de la jambe arrière avance), pied avant flex, dessus du pied arrière au sol.', rest:45},
+      {id:'bk1',n:'Chiot mains sur les briques (Uttana Shishosana)', s:'2×45s', mob:true, demo:'puppy', hold:45, tip:'À genoux, hanches au-dessus des genoux, mains sur tes 2 briques loin devant, bras tendus. Laisse descendre la poitrine vers le sol, côtes rentrées. Ce sont les épaules fermées qui gardent tes bras pliés dans le pont : ici tu les ouvres.', rest:45},
+      {id:'bk2',n:'Ouverture thoracique allongée sur une brique', s:'2×60s', mob:true, demo:'thora', hold:60, tip:'Brique à plat sous les omoplates (pas sous les lombaires), genoux pliés, tête posée au sol. 30 s bras en croix, puis 30 s bras tendus au-dessus de la tête. Respire dans la poitrine. Un beau pont plie le HAUT du dos : s\'il ne plie qu\'en bas, ce sont tes lombaires qui prennent tout.', rest:60},
+      {id:'bk3',n:'Chameau mains sur les briques (Ustrasana)', s:'3×20s', mob:true, demo:'chameau', hold:20, tip:'À genoux, briques debout à côté des talons. Serre les fessiers, pousse les hanches vers l\'avant, monte la poitrine vers le plafond, puis pose les mains sur les briques. Hanches au-dessus des genoux, cou long. Au fil des semaines : briques sur la tranche, puis à plat, puis mains sur les talons. Tu remontes poitrine en premier.', rest:20},
+      {id:'bk4',n:'Pont complet, la roue (Urdhva Dhanurasana)', s:'4×10s', mob:true, demo:'pont', hold:10, tip:'Pousse jusqu\'à tendre les bras, puis amène les épaules au-dessus des poignets en repoussant le sol, et tends un peu les jambes. Pieds parallèles, genoux qui ne s\'ouvrent pas. Bras qui restent pliés ? Mains sur tes 2 briques calées contre un mur. Entre 2 ponts : genoux contre la poitrine 10 s.', rest:10},
       {id:'w7',n:'Rentré de menton contre le mur (Chin tuck)',        s:'2×10',       tip:'Dos et tête contre le mur, rentre le menton comme pour faire un double menton, 3s. Tête replacée au-dessus des épaules.', rest:0},
     ]
   }
@@ -1169,10 +1175,11 @@ P.n2 = { emoji:'🎄', label:'Noël · Haut du corps (élastiques)', sub:'Dos la
     {id:'nb_pa',n:'Écartés élastique (pull-apart)', s:'2×20', band:true, tip:'Bras tendus devant, écarte l\'élastique jusqu\'à la poitrine, omoplates serrées.', rest:45},
     {id:'nb_vac2',n:'Vacuum abdominal (taille fine)', s:'2×30s', band:true, tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court.', rest:20},
 ]};
-P.n3 = { emoji:'🎄', label:'Noël · Cardio dehors', sub:'Remplace le RPM · 35 min + gainage', ex:[
+P.n3 = { emoji:'🎄', label:'Noël · Cardio dehors', sub:'Remplace le RPM · 35 min + gainage roue abdo', ex:[
     {id:'nb_wu',n:'Échauffement : marche rapide', s:'5 minutes', band:true, tip:'Tu accélères petit à petit.', rest:0, duration:300},
     {id:'nb_hiit',n:'Fractionné : 10 × (1 min vite / 1 min marche)', s:'20 minutes', band:true, tip:'Course, ou marche très rapide en côte si tu préfères. Sur le « vite », tu ne peux dire que quelques mots.', rest:0, duration:1200},
     {id:'nb_cd',n:'Retour au calme : marche', s:'5 minutes', band:true, tip:'Respire, relâche les épaules.', rest:0, duration:300},
+    {id:'me_rw',n:'Roue abdominale à genoux (élastique d\'assistance)', s:'3×8-10', band:true, demo:'abwheel', tip:'Fesses serrées, bassin rentré, roule aussi loin que tu restes gainée sans creuser le dos, l\'élastique t\'aide au retour. Ventre qui fait un dôme = tu raccourcis.', rest:60},
     {id:'nb_db',n:'Dead bug', s:'3×10/côté', band:true, tip:'Bas du dos plaqué au sol, expire quand le bras et la jambe s\'éloignent. Taille qui se resserre.', rest:30},
     {id:'nb_pal',n:'Pallof press élastique (accroché à un poteau ou au portail)', s:'3×12/côté', band:true, tip:'De profil, pousse les bras devant toi et résiste à la rotation. Taille serrée sans épaissir.', rest:30},
 ]};
@@ -1187,7 +1194,7 @@ P.n4 = { emoji:'🎄', label:'Noël · Ischios + fessiers (élastiques)', sub:'V
     {id:'nb_vac4',n:'Vacuum abdominal (taille fine)', s:'2×30s', band:true, tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court.', rest:20},
     {id:'ge1',n:'Grand écart express (muscles chauds)', s:'10 minutes', mob:true, demo:'express', tip:'Juste après la séance, muscles chauds. 45 s par côté, 2 tours : fente basse (bassin en rétroversion) → couch stretch contre un mur ou un banc → demi-grand écart dos long → grand écart sur blocs, hanches bien de face. Tu respires, jamais de douleur vive.', rest:0, duration:600},
 ]};
-P.n5 = { emoji:'🎄', label:'Noël · Fessiers haut + épaules (élastiques)', sub:'Galbe · Épaules · Circuit dehors 12 min', ex:[
+P.n5 = { emoji:'🎄', label:'Noël · Fessiers haut + épaules (élastiques)', sub:'Galbe · Épaules · Circuit dehors 12 min · Pont 8 min', ex:[
     {id:'nb_ht3',n:'Pont fessier pieds écartés, genoux ouverts, mini-band', s:'4×20', band:true, tip:'Pointes vers l\'extérieur : haut du fessier. Dernière série : 10 s de pause puis max de reps, 2 fois.', rest:45},
     {id:'nb_fad',n:'Fente arrière en déficit (pied avant sur une marche)', s:'3×12/côté', band:true, tip:'Grand pas en arrière, buste légèrement penché, pousse dans le talon avant.', rest:60},
     {id:'nb_sumo',n:'Squat sumo pulsé, mini-band', s:'3×20', band:true, tip:'Pieds larges, descends, 3 petits pulses en bas, remonte en ouvrant les genoux.', rest:45},
@@ -1196,6 +1203,7 @@ P.n5 = { emoji:'🎄', label:'Noël · Fessiers haut + épaules (élastiques)', 
     {id:'nb_pa2',n:'Écartés élastique (pull-apart)', s:'2×20', band:true, tip:'Omoplates serrées, posture redressée.', rest:30},
     {id:'nb_circ',n:'Circuit dehors : squats sautés / montées de genoux / burpees sans pompe', s:'12 minutes', band:true, tip:'40 s effort / 20 s récup, tu enchaînes les 3 en boucle.', rest:0, duration:720},
     {id:'nb_vac5',n:'Vacuum abdominal (taille fine)', s:'2×30s', band:true, tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court.', rest:20},
+    {id:'bkx',n:'Pont express (dos et épaules chauds)', s:'8 minutes', mob:true, demo:'pontx', tip:'Juste après la séance : chiot mains sur les briques 2×45 s → allongée sur une brique 1 min → 3 ponts de 10 s, épaules au-dessus des poignets.', rest:0, duration:480},
 ]};
 
 // ─────────────────────────────
@@ -1225,33 +1233,73 @@ var DEMO={
     {t:90,a1:-8,b1:-170,f1:180,a2:-171,b2:-171,f2:-171,u:-75,w:-35}]},
   split:{blocks:'pelvis',lab:['Bloc sous le bassin','Descends doucement, bassin de face'],k:[
     {t:90,a1:-15.7,b1:-15.7,f1:78,a2:-164.3,b2:-164.3,f2:-164.3,u:-90,w:-90},
-    {t:92,a1:-6.8,b1:-6.8,f1:84,a2:-173.2,b2:-173.2,f2:-173.2,u:96,w:96}]}
+    {t:92,a1:-6.8,b1:-6.8,f1:84,a2:-173.2,b2:-173.2,f2:-173.2,u:96,w:96}]},
+  // ── Pont & cambrure (briques, élastique) ──
+  passe:{sc:.62,leg:false,lab:['Élastique tenu large, bras tendus','Passe derrière, puis reviens'],k:[
+    {t:90,a1:-90,b1:-90,f1:0,a2:-90,b2:-90,f2:0,u:-55,w:-55},
+    {t:90,a1:-90,b1:-90,f1:0,a2:-90,b2:-90,f2:0,u:235,w:235}]},
+  puppy:{leg:false,brick:'w',lab:['Mains sur les briques, bras tendus','Laisse fondre la poitrine'],k:[
+    {t:-14,a1:-90,b1:180,f1:180,a2:-90,b2:180,f2:180,u:-16,w:-16},
+    {t:-34,a1:-90,b1:180,f1:180,a2:-90,b2:180,f2:180,u:1,w:1}]},
+  thora:{leg:false,lift:4,brick:'back',lab:['Brique sous les omoplates','Bras au-dessus de la tête, respire'],k:[
+    {t:179,bd:-9,a1:55,b1:-60,f1:0,a2:52,b2:-62,f2:0,u:-20,w:-10},
+    {t:179,bd:-10,a1:55,b1:-60,f1:0,a2:52,b2:-62,f2:0,u:178,w:182}]},
+  chameau:{leg:false,brick:'w',lab:['Hanches en avant, poitrine haute','Mains sur les briques'],k:[
+    {t:96,bd:-2,a1:-95,b1:180,f1:180,a2:-95,b2:180,f2:180,u:-112,w:-112},
+    {t:134,bd:-11,a1:-110,b1:180,f1:180,a2:-110,b2:180,f2:180,u:-97,w:-93}]},
+  pont:{leg:false,anchor:'a1',ax:40,lab:['Bras pliés, épaules en arrière','Pousse : épaules au-dessus des poignets'],k:[
+    {t:212,bd:-6,a1:-45,b1:-115,f1:0,a2:-45,b2:-115,f2:0,u:-50,w:-124},
+    {t:205,bd:-8,a1:-55,b1:-105,f1:0,a2:-55,b2:-105,f2:0,u:-88,w:-88}]},
+  pnfband:{lift:4,band:true,leg:['jambe étirée','jambe au sol'],lab:['Pousse le pied dans l\'élastique 6 s','Relâche, ramène la jambe plus près'],k:[
+    {t:180,a1:72,b1:72,f1:162,a2:0,b2:0,f2:90,u:62,w:48},
+    {t:180,a1:92,b1:92,f1:182,a2:0,b2:0,f2:90,u:70,w:62}]},
+  abwheel:{leg:false,wheel:true,anchor:'k1',ax:-20,lab:['Fesses serrées, bassin rentré','Roule loin sans creuser le dos'],k:[
+    {t:25,a1:-100,b1:180,f1:180,a2:-100,b2:180,f2:180,u:-80,w:-80},
+    {t:-5,a1:-145,b1:180,f1:180,a2:-145,b2:180,f2:180,u:-12,w:-12}]}
 };
 DEMO.express={seq:['fente','couch','demi','split']};
 DEMO.echauf={speed:2.2,lab:['Fente basse','Pousse les hanches, reviens'],k:DEMO.fente.k};
-function demoPts(p){
-  var L=DEMO_L, r=Math.PI/180, P={h:[0,0]};
-  function g(a,b,ang,len){ return [a[0]+len*Math.cos(ang*r), a[1]+len*Math.sin(ang*r)]; }
-  P.k1=g(P.h,0,p.a1,L.th); P.a1=g(P.k1,0,p.b1,L.sh); P.t1=g(P.a1,0,p.f1,L.ft);
-  P.k2=g(P.h,0,p.a2,L.th); P.a2=g(P.k2,0,p.b2,L.sh); P.t2=g(P.a2,0,p.f2,L.ft);
-  var lo=Math.min(P.k1[1],P.a1[1],P.t1[1],P.k2[1],P.a2[1],P.t2[1]);
-  ['h','k1','a1','t1','k2','a2','t2'].forEach(function(k){ P[k]=[P[k][0],P[k][1]-lo]; });
-  P.s=g(P.h,0,p.t,L.T); P.hd=g(P.s,0,p.t,10); P.e=g(P.s,0,p.u,L.ua); P.w=g(P.e,0,p.w,L.fa);
+DEMO.pontx={seq:['puppy','thora','pont'],leg:false};
+function demoPts(p,D){
+  D=D||{}; var sc=D.sc||1, L=DEMO_L, r=Math.PI/180, P={h:[0,0]};
+  function g(a,ang,len){ return [a[0]+len*sc*Math.cos(ang*r), a[1]+len*sc*Math.sin(ang*r)]; }
+  P.k1=g(P.h,p.a1,L.th); P.a1=g(P.k1,p.b1,L.sh); P.t1=g(P.a1,p.f1,L.ft);
+  P.k2=g(P.h,p.a2,L.th); P.a2=g(P.k2,p.b2,L.sh); P.t2=g(P.a2,p.f2,L.ft);
+  var lo=Math.min(0,P.k1[1],P.a1[1],P.t1[1],P.k2[1],P.a2[1],P.t2[1]), dy=(D.lift||0)-lo;
+  ['h','k1','a1','t1','k2','a2','t2'].forEach(function(k){ P[k]=[P[k][0],P[k][1]+dy]; });
+  P.s=g(P.h,p.t,L.T);
+  var bd=(p.bd||0)*sc; P.c=[(P.h[0]+P.s[0])/2-bd*Math.sin(p.t*r),(P.h[1]+P.s[1])/2+bd*Math.cos(p.t*r)];
+  var tx=P.s[0]-P.c[0], ty=P.s[1]-P.c[1], tl=Math.sqrt(tx*tx+ty*ty)||1;
+  P.hd=[P.s[0]+10*sc*tx/tl, P.s[1]+10*sc*ty/tl];
+  P.e=g(P.s,p.u,L.ua); P.w=g(P.e,p.w,L.fa);
+  if(D.anchor){ var dx=D.ax-P[D.anchor][0]; Object.keys(P).forEach(function(k){ P[k]=[P[k][0]+dx,P[k][1]]; }); }
+  if(P.hd[1]<6.8*sc-1.5) P.hd[1]=6.8*sc-1.5; // la tête ne passe pas sous le sol
+  P.sc=sc; P.bd=bd;
   return P;
 }
-function demoLerp(a,b,x){ var o={}; Object.keys(a).forEach(function(k){ o[k]=a[k]+(b[k]-a[k])*x; }); return o; }
+function demoLerp(a,b,x){ var o={}; Object.keys(a).forEach(function(k){ var bk=b[k]==null?a[k]:b[k]; o[k]=a[k]+(bk-a[k])*x; }); return o; }
+function demoBrick(D){
+  var P1=demoPts(D.k[1],D), pt, cut=3;
+  if(D.brick==='back'){ var t=.58, u=1-t; pt=[u*u*P1.h[0]+2*u*t*P1.c[0]+t*t*P1.s[0], u*u*P1.h[1]+2*u*t*P1.c[1]+t*t*P1.s[1]]; cut=4; }
+  else pt=P1[D.brick];
+  return [pt[0], Math.max(2, pt[1]-cut)];
+}
 function demoSVG(key,P,lab){
-  var D=DEMO[key]||{}, X=function(p){return (100+p[0]).toFixed(1);}, Y=function(p){return (102-p[1]).toFixed(1);};
+  var D=DEMO[key]||{}, sc=P.sc||1, X=function(p){return (100+p[0]).toFixed(1);}, Y=function(p){return (102-p[1]).toFixed(1);};
   var ln=function(a,b,c,w){ return '<line x1="'+X(a)+'" y1="'+Y(a)+'" x2="'+X(b)+'" y2="'+Y(b)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'; };
   var pl=function(arr,c,w){ return '<polyline points="'+arr.map(function(p){return X(p)+','+Y(p);}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'; };
   var s='<line x1="8" y1="102.5" x2="192" y2="102.5" stroke="#E7DCD3" stroke-width="2.5" stroke-linecap="round"/>';
   if(D.wall){ var wx=100+P.k2[0]-4; s+='<rect x="'+(wx-5).toFixed(1)+'" y="40" width="5" height="62" rx="1.5" fill="#EADFD6"/>'; }
   if(D.blocks==='front'&&P.w[1]<22){ s+='<rect x="'+(100+P.w[0]-7).toFixed(1)+'" y="'+(Math.min(102-P.w[1],101)).toFixed(1)+'" width="14" height="'+Math.max(1,P.w[1]).toFixed(1)+'" rx="2" fill="#F3C9A8"/>'; }
   if(D.blocks==='pelvis'){ var bh=Math.max(1,P.h[1]-4); s+='<rect x="'+(100+P.h[0]-8).toFixed(1)+'" y="'+(102-bh).toFixed(1)+'" width="16" height="'+bh.toFixed(1)+'" rx="2" fill="#F3C9A8"/>'; }
+  if(D.brick){ var B=D._b||(D._b=demoBrick(D)); s+='<rect x="'+(100+B[0]-8).toFixed(1)+'" y="'+(102-B[1]).toFixed(1)+'" width="16" height="'+B[1].toFixed(1)+'" rx="2" fill="#F3C9A8"/>'; }
   s+=pl([P.h,P.k2,P.a2,P.t2],'#8FAE8B',6.5);
-  s+=ln(P.h,P.s,'#4A4048',8)+'<circle cx="'+X(P.hd)+'" cy="'+Y(P.hd)+'" r="6.8" fill="#4A4048"/>';
+  s+=(P.bd?'<path d="M'+X(P.h)+' '+Y(P.h)+' Q'+X(P.c)+' '+Y(P.c)+' '+X(P.s)+' '+Y(P.s)+'" fill="none" stroke="#4A4048" stroke-width="8" stroke-linecap="round"/>':ln(P.h,P.s,'#4A4048',8))
+    +'<circle cx="'+X(P.hd)+'" cy="'+Y(P.hd)+'" r="'+(6.8*sc).toFixed(1)+'" fill="#4A4048"/>';
   s+=pl([P.h,P.k1,P.a1,P.t1],'#C96358',6.5);
+  if(D.band){ var fm=[(P.a1[0]+P.t1[0])/2,(P.a1[1]+P.t1[1])/2]; s+=ln(P.w,fm,'#B48AC6',2.4); }
   s+=pl([P.s,P.e,P.w],'#6B5E66',4.6);
+  if(D.wheel){ s+='<circle cx="'+X(P.w)+'" cy="'+(102-Math.max(6.5,P.w[1])).toFixed(1)+'" r="6.5" fill="#FBF6F1" stroke="#4A4048" stroke-width="2.6"/><circle cx="'+X(P.w)+'" cy="'+(102-Math.max(6.5,P.w[1])).toFixed(1)+'" r="1.6" fill="#4A4048"/>'; }
   return '<svg viewBox="0 0 200 112" width="100%" role="img" aria-label="Démo">'+s+'<text x="100" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="#A84E44" font-family="system-ui,-apple-system,sans-serif">'+(lab||'')+'</text></svg>';
 }
 // boucle : pose 1 (tenue) → transition → pose 2 (tenue) → retour
@@ -1262,11 +1310,12 @@ function demoFrame(key,tms){
   if(t<0.18){x=0;lab=0;} else if(t<0.42){x=(t-0.18)/0.24;lab=1;} else if(t<0.76){x=1;lab=1;} else {x=1-(t-0.76)/0.24;lab=0;}
   x=x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
   var L=D.lab||(DEMO[key].lab)||['',''];
-  return demoSVG(key,demoPts(demoLerp(D.k[0],D.k[1],x)),L[lab]);
+  return demoSVG(key,demoPts(demoLerp(D.k[0],D.k[1],x),D),L[lab]);
 }
 function demoHTML(key){
+  var D=DEMO[key]||{}, lg=D.leg===undefined?['jambe avant','jambe arrière']:D.leg;
   return '<div class="demo-box" data-demo="'+key+'">'+demoFrame(key,0)+'</div>'
-    +'<div class="demo-leg"><span style="background:#C96358"></span>jambe avant <span style="background:#8FAE8B;margin-left:10px"></span>jambe arrière</div>';
+    +(lg?'<div class="demo-leg"><span style="background:#C96358"></span>'+lg[0]+' <span style="background:#8FAE8B;margin-left:10px"></span>'+lg[1]+'</div>':'<div style="height:6px"></div>');
 }
 var _demoT0=null;
 function demoTick(ts){
@@ -1296,7 +1345,7 @@ function phaseTx(ex,P0){
 var EXPRESS={
   lundi:['l1','l3','l2','m8','vl'], mardi:['m0','m1','m7','m8','m9','vm'], mercredi:['rp1','v6'],
   jeudi:['j1','j7','j2s','vj'], samedi:['s1','s3','s8','s7','vs'],
-  dimanche:['ge0','ge4','ge5','ge8'], c1:['l1','j1','m0','l2','m8'], c2:['j7','j2s','m1','j9','m5']
+  dimanche:['ge0','ge4','ge5','ge8','bk4'], c1:['l1','j1','m0','l2','m8'], c2:['j7','j2s','m1','j9','m5']
 };
 function xpOn(){ return LS.getItem('express')==='1'; }
 function toggleExpress(){ LS.setItem('express',xpOn()?'0':'1'); openDay(curDay,true); showToast(xpOn()?'⚡ Mode 45 min activé':'Séance complète'); }
@@ -1388,14 +1437,14 @@ function histTxt(id){ var h=histGet(id).slice(-8); return h.length>1?'<div class
 var PLANS = {
   A:{name:'Plan A · Semaine normale', desc:'4 séances muscu + 1 ou 2 RPM (au moins 1) + souplesse le dimanche. Vendredi = libre (ou 2e RPM).', days:[
     ['lundi','Lundi','~55 min'],['mardi','Mardi','~50 min'],['mercredi','Mercredi','RPM 45 min + 10 min'],
-    ['jeudi','Jeudi','~55 min'],['samedi','Samedi','~45 min, après le RPM XL si tu le fais'],['dimanche','Dimanche','25 min à la maison']]},
+    ['jeudi','Jeudi','~55 min'],['samedi','Samedi','~50 min (pont 8 min inclus), après le RPM XL si tu le fais'],['dimanche','Dimanche','~35 min à la maison : grand écart + pont']]},
   B:{name:'Plan B · Semaine chargée', desc:'3 séances + 1 RPM. Fessiers 2×, haut du corps 1×.', days:[
     ['lundi','Jour 1 (ex. lundi)','~55 min'],['mardi','Jour 2 (ex. mardi)','~50 min'],['mercredi','Jour 3 (ex. mercredi)','RPM 45 min + 10 min'],
-    ['jeudi','Jour 4 (ex. jeudi)','~55 min'],['dimanche','Dimanche','25 min à la maison']]},
+    ['jeudi','Jour 4 (ex. jeudi)','~55 min'],['dimanche','Dimanche','~35 min à la maison']]},
   C:{name:'Plan C · Semaine chaotique', desc:'2 séances + RPM. Ton minimum NON négociable.', days:[
-    ['c1','Séance 1 (ex. lundi)','45-50 min'],['mercredi','RPM (ex. mercredi)','45 min + 10 min'],['c2','Séance 2 (ex. jeudi)','45-50 min'],['dimanche','Dimanche','25 min (ou 10 min en mode 45 min)']]},
-  N:{name:'Plan Noël · Élastiques + dehors', desc:'Chez maman du 20 au 26/12 : pas de salle. Prends 1 mini-band forte, 1 grand élastique long et un tapis.', days:[
-    ['n1','Lundi','~45 min'],['n2','Mardi','~40 min'],['n3','Mercredi','35 min dehors + gainage'],['n4','Jeudi','~45 min'],['n5','Samedi','~45 min'],['dimanche','Dimanche','25 min souplesse']]}
+    ['c1','Séance 1 (ex. lundi)','45-50 min'],['mercredi','RPM (ex. mercredi)','45 min + 10 min'],['c2','Séance 2 (ex. jeudi)','45-50 min'],['dimanche','Dimanche','~35 min (ou 15 min en mode 45 min)']]},
+  N:{name:'Plan Noël · Élastiques + dehors', desc:'Chez maman du 20 au 26/12 : pas de salle. Prends 1 mini-band forte, 1 grand élastique long, un tapis, tes 2 briques, ton élastique de yoga et ta roue abdo.', days:[
+    ['n1','Lundi','~45 min'],['n2','Mardi','~40 min'],['n3','Mercredi','35 min dehors + gainage roue'],['n4','Jeudi','~45 min'],['n5','Samedi','~50 min (pont inclus)'],['dimanche','Dimanche','~35 min souplesse + pont']]}
 };
 var PLAN_LBL={A:'Plan A',B:'Plan B',C:'Plan C',N:'🎄 Noël'};
 var curPlan='A';
@@ -3062,7 +3111,7 @@ function coShare(){var st=ld(coKey(),{c:{},x:[]}),last='',t='🛒 Courses semain
 // AGENDA — planification semaine par semaine (.ics sans répétition)
 // ─────────────────────────────
 var JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-var AG_SESS=[['','— Repos / rien —'],['lundi','💪 Fessiers LOURD + grand écart'],['mardi','🏋️ Haut du corps · dos large + épaules'],['mercredi','🚴‍♀️ RPM + gainage'],['jeudi','🍑 Ischios + fessiers volume + grand écart'],['samedi','🔥 Fessiers haut + dos + épaules'],['c1','⚡ Fessiers + Dos A (plan C)'],['c2','🔥 Fessiers + Dos B (plan C)'],['dimanche','🧘‍♀️ Souplesse grand écart']];
+var AG_SESS=[['','— Repos / rien —'],['lundi','💪 Fessiers LOURD + grand écart'],['mardi','🏋️ Haut du corps · dos large + épaules'],['mercredi','🚴‍♀️ RPM + gainage'],['jeudi','🍑 Ischios + fessiers volume + grand écart'],['samedi','🔥 Fessiers haut + dos + épaules + pont'],['c1','⚡ Fessiers + Dos A (plan C)'],['c2','🔥 Fessiers + Dos B (plan C)'],['dimanche','🧘‍♀️ Souplesse grand écart + pont']];
 var AG_PRE={A:['dimanche','lundi','mardi','mercredi','jeudi','','samedi'],B:['dimanche','lundi','mardi','mercredi','jeudi','',''],C:['dimanche','c1','','mercredi','c2','','']};
 var AG_DUR={'':60,dimanche:30};
 var agMon=null, agRows=null;
