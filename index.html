@@ -331,6 +331,15 @@
     .duration-bar-wrap { background: rgba(255,255,255,.1); height: 4px; border-radius: 2px; margin: 8px 0; overflow: hidden; }
     .duration-bar-fill { height: 100%; background: var(--rouge); border-radius: 2px; transition: width 1s linear; }
     .duration-btns { display: flex; gap: 8px; margin-top: 10px; }
+    .tb-now { margin: 4px 0 8px; }
+    .tb-plan { font-size: .82rem; color: rgba(255,255,255,.85); line-height: 1.6; }
+    .tb-plan small { color: rgba(255,255,255,.45); font-size: .72rem; }
+    .tb-tag { display:inline-block; font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:1px 7px; border-radius:6px; background:rgba(255,255,255,.12); color:#F3C9A8; margin-right:4px; }
+    .tb-phase { display:inline-block; font-size:.78rem; font-weight:800; letter-spacing:.04em; padding:5px 11px; border-radius:8px; }
+    .tb-work { background: var(--rouge); color:#fff; }
+    .tb-rest { background: #8FAE8B; color:#fff; }
+    .tb-ex { font-size: 1.15rem; font-weight: 800; color:#fff; margin-top: 8px; }
+    .tb-next { font-size: .74rem; color: rgba(255,255,255,.55); margin-top: 3px; }
     .duration-start { flex:1; padding: 13px; min-height:48px; background: var(--rouge); color:#fff; border:none; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; }
     .duration-start:active { opacity:.85; }
     .duration-pause { flex:1; padding: 13px; min-height:48px; background: rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.2); border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; }
@@ -1162,7 +1171,7 @@ P.n1 = { emoji:'🎄', label:'Noël · Fessiers (élastiques)', sub:'Mini-band +
     {id:'nb_abd',n:'Abduction assise mini-band, buste penché', s:'3×25 + 10 pulses', band:true, tip:'Penchée en avant, ouvre les genoux fort, 10 petits pulses en position ouverte à la fin. Galbe latéral.', rest:45},
     {id:'nb_elev',n:'Élévations latérales, grand élastique sous les pieds', s:'3×15-20', band:true, tip:'Monte jusqu\'à l\'horizontale sans hausser les épaules, descente lente. Épaules rondes.', rest:45},
     {id:'nb_vac1',n:'Vacuum abdominal (taille fine)', s:'2×30s', band:true, tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court.', rest:20},
-    {id:'ge1',n:'Grand écart express (muscles chauds)', s:'10 minutes', mob:true, demo:'express', tip:'Juste après la séance, muscles chauds. 45 s par côté, 2 tours : fente basse (bassin en rétroversion) → couch stretch contre un mur ou un banc → demi-grand écart dos long → grand écart sur blocs, hanches bien de face. Tu respires, jamais de douleur vive.', rest:0, duration:600},
+    {id:'ge1',n:'Grand écart express (muscles chauds)', s:'10 minutes', mob:true, demo:'express', tip:'Juste après la séance, muscles chauds. 45 s par côté, 2 tours : fente basse (bassin en rétroversion) → couch stretch contre un mur ou un banc → demi-grand écart dos long → grand écart sur un coussin ferme, hanches bien de face. Tu respires, jamais de douleur vive.', rest:0, duration:600},
 ]};
 P.n2 = { emoji:'🎄', label:'Noël · Haut du corps (élastiques)', sub:'Dos large · Épaules rondes · Bras fins', ex:[
     {id:'nb_tv',n:'Tirage vertical, grand élastique accroché en haut de porte', s:'4×12-15', band:true, tip:'À genoux face à la porte, tire les coudes vers les poches arrière, pause 1 s, remonte lentement. Dos large.', rest:60},
@@ -1175,11 +1184,10 @@ P.n2 = { emoji:'🎄', label:'Noël · Haut du corps (élastiques)', sub:'Dos la
     {id:'nb_pa',n:'Écartés élastique (pull-apart)', s:'2×20', band:true, tip:'Bras tendus devant, écarte l\'élastique jusqu\'à la poitrine, omoplates serrées.', rest:45},
     {id:'nb_vac2',n:'Vacuum abdominal (taille fine)', s:'2×30s', band:true, tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court.', rest:20},
 ]};
-P.n3 = { emoji:'🎄', label:'Noël · Cardio dehors', sub:'Remplace le RPM · 35 min + gainage roue abdo', ex:[
+P.n3 = { emoji:'🎄', label:'Noël · Cardio dehors', sub:'Option beau temps · 35 min + gainage', ex:[
     {id:'nb_wu',n:'Échauffement : marche rapide', s:'5 minutes', band:true, tip:'Tu accélères petit à petit.', rest:0, duration:300},
     {id:'nb_hiit',n:'Fractionné : 10 × (1 min vite / 1 min marche)', s:'20 minutes', band:true, tip:'Course, ou marche très rapide en côte si tu préfères. Sur le « vite », tu ne peux dire que quelques mots.', rest:0, duration:1200},
     {id:'nb_cd',n:'Retour au calme : marche', s:'5 minutes', band:true, tip:'Respire, relâche les épaules.', rest:0, duration:300},
-    {id:'me_rw',n:'Roue abdominale à genoux (élastique d\'assistance)', s:'3×8-10', band:true, demo:'abwheel', tip:'Fesses serrées, bassin rentré, roule aussi loin que tu restes gainée sans creuser le dos, l\'élastique t\'aide au retour. Ventre qui fait un dôme = tu raccourcis.', rest:60},
     {id:'nb_db',n:'Dead bug', s:'3×10/côté', band:true, tip:'Bas du dos plaqué au sol, expire quand le bras et la jambe s\'éloignent. Taille qui se resserre.', rest:30},
     {id:'nb_pal',n:'Pallof press élastique (accroché à un poteau ou au portail)', s:'3×12/côté', band:true, tip:'De profil, pousse les bras devant toi et résiste à la rotation. Taille serrée sans épaissir.', rest:30},
 ]};
@@ -1192,7 +1200,7 @@ P.n4 = { emoji:'🎄', label:'Noël · Ischios + fessiers (élastiques)', sub:'V
     {id:'nb_ab2',n:'Abduction allongée sur le côté, mini-band', s:'3×20/côté', band:true, tip:'Jambe du dessus légèrement en arrière, pointe vers le bas : haut du fessier.', rest:45, super:true},
     {id:'nb_frog',n:'Frog pumps (finisher)', s:'2×30', band:true, tip:'Plantes des pieds collées, genoux ouverts, petits ponts rapides en serrant à chaque rep.', rest:30},
     {id:'nb_vac4',n:'Vacuum abdominal (taille fine)', s:'2×30s', band:true, tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court.', rest:20},
-    {id:'ge1',n:'Grand écart express (muscles chauds)', s:'10 minutes', mob:true, demo:'express', tip:'Juste après la séance, muscles chauds. 45 s par côté, 2 tours : fente basse (bassin en rétroversion) → couch stretch contre un mur ou un banc → demi-grand écart dos long → grand écart sur blocs, hanches bien de face. Tu respires, jamais de douleur vive.', rest:0, duration:600},
+    {id:'ge1',n:'Grand écart express (muscles chauds)', s:'10 minutes', mob:true, demo:'express', tip:'Juste après la séance, muscles chauds. 45 s par côté, 2 tours : fente basse (bassin en rétroversion) → couch stretch contre un mur ou un banc → demi-grand écart dos long → grand écart sur un coussin ferme, hanches bien de face. Tu respires, jamais de douleur vive.', rest:0, duration:600},
 ]};
 P.n5 = { emoji:'🎄', label:'Noël · Fessiers haut + épaules (élastiques)', sub:'Galbe · Épaules · Circuit dehors 12 min · Pont 8 min', ex:[
     {id:'nb_ht3',n:'Pont fessier pieds écartés, genoux ouverts, mini-band', s:'4×20', band:true, tip:'Pointes vers l\'extérieur : haut du fessier. Dernière série : 10 s de pause puis max de reps, 2 fois.', rest:45},
@@ -1203,7 +1211,25 @@ P.n5 = { emoji:'🎄', label:'Noël · Fessiers haut + épaules (élastiques)', 
     {id:'nb_pa2',n:'Écartés élastique (pull-apart)', s:'2×20', band:true, tip:'Omoplates serrées, posture redressée.', rest:30},
     {id:'nb_circ',n:'Circuit dehors : squats sautés / montées de genoux / burpees sans pompe', s:'12 minutes', band:true, tip:'40 s effort / 20 s récup, tu enchaînes les 3 en boucle.', rest:0, duration:720},
     {id:'nb_vac5',n:'Vacuum abdominal (taille fine)', s:'2×30s', band:true, tip:'Expire tout, rentre le nombril vers la colonne, tiens en respirant court.', rest:20},
-    {id:'bkx',n:'Pont express (dos et épaules chauds)', s:'8 minutes', mob:true, demo:'pontx', tip:'Juste après la séance : chiot mains sur les briques 2×45 s → allongée sur une brique 1 min → 3 ponts de 10 s, épaules au-dessus des poignets.', rest:0, duration:480},
+    {id:'bkx',n:'Pont express (dos et épaules chauds)', s:'8 minutes', mob:true, demo:'pontx', tip:'Sans briques : chiot mains sur le bord du canapé 2×45 s → allongée, coussin ferme roulé sous les omoplates 1 min → 3 ponts de 10 s, épaules au-dessus des poignets.', rest:0, duration:480},
+]};
+
+// ── Tabata maison (élastiques seulement) : 20 s effort / 10 s récup × 8 = 4 min par bloc, 1 min entre les blocs
+P.t1 = { emoji:'⚡', label:'Noël · Tabata fessiers + cardio', sub:'Remplace le RPM · 4 blocs Tabata · ~30 min', ex:[
+    {id:'tb_wu1',n:'Échauffement', s:'5 minutes', band:true, tip:'1 min de chaque : jumping jacks, squats, fentes arrière, montées de genoux, puis marche latérale mini-band. Tu montes en température, pas à fond.', rest:0, duration:300, note:'⚡ Lance le chrono Tabata de chaque bloc : il bipe à chaque changement (20 s à fond / 10 s de récup) et t\'affiche l\'exercice du tour. Monte le son.'},
+    {id:'tb_a1',n:'Tabata 1 · Jambes', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Squat sauté',b:'Squat + pas chassés mini-band'}, tip:'Tours impairs : squat sauté, réception douce sur l\'avant du pied. Tours pairs : mini-band au-dessus des genoux, tu restes en squat et tu fais des pas chassés. Sans sauts (genoux, voisins) : squat + montée sur la pointe des pieds.', rest:60, duration:240},
+    {id:'tb_a2',n:'Tabata 2 · Cardio', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Montées de genoux',b:'Patineurs'}, tip:'Tours impairs : montées de genoux, bras qui poussent. Tours pairs : patineurs, grand bond de côté, tu te réceptionnes sur 1 jambe. Sans sauts : genoux marchés rapides et pas croisés en arrière.', rest:60, duration:240},
+    {id:'tb_a3',n:'Tabata 3 · Fessiers', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Fentes sautées alternées',b:'Pont fessier rapide mini-band'}, tip:'Tours impairs : fentes sautées (ou fentes arrière rapides). Tours pairs : allongée, mini-band aux genoux, ponts rapides en ouvrant les genoux et en serrant fort en haut. Les jambes brûlent, c\'est normal.', rest:60, duration:240},
+    {id:'tb_a4',n:'Tabata 4 · Taille', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Mountain climbers',b:'Planche, tape épaules'}, tip:'Tours impairs : mountain climbers, bassin bas. Tours pairs : planche sur les mains, tu touches l\'épaule opposée sans faire bouger le bassin. Ventre gainé, taille serrée, rien qui l\'épaissit.', rest:0, duration:240},
+    {id:'tb_cd1',n:'Retour au calme : étirements', s:'3 minutes', band:true, tip:'Quadriceps debout, fente basse, fessier allongée (cheville sur le genou), 30 s chaque côté. Tu respires lentement.', rest:0, duration:180},
+]};
+P.t2 = { emoji:'⚡', label:'Noël · Tabata haut du corps + taille', sub:'2e cardio · 4 blocs Tabata · ~30 min', ex:[
+    {id:'tb_wu2',n:'Échauffement', s:'5 minutes', band:true, tip:'1 min de chaque : moulinets de bras, jumping jacks, squats, écartés élastique (pull-apart), montées de genoux.', rest:0, duration:300, note:'⚡ Chrono Tabata dans chaque bloc : il bipe et t\'affiche l\'exercice du tour.'},
+    {id:'tb_b1',n:'Tabata 1 · Full body', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Burpees sans pompe',b:'Rowing grand élastique'}, tip:'Tours impairs : burpees sans pompe (sans sauts : tu poses les mains, recules les pieds un par un, reviens et te relèves). Tours pairs : élastique sous les pieds, buste penché dos plat, tire les coudes vers les hanches. Dos large.', rest:60, duration:240},
+    {id:'tb_b2',n:'Tabata 2 · Épaules + cardio', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Thruster élastique (squat + développé)',b:'Jumping jacks'}, tip:'Tours impairs : élastique sous les pieds, mains aux épaules, tu descends en squat et tu pousses au-dessus de la tête en remontant. Tours pairs : jumping jacks (sans sauts : pas de côté, bras en haut).', rest:60, duration:240},
+    {id:'tb_b3',n:'Tabata 3 · Épaules rondes', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Patineurs',b:'Élévations latérales élastique'}, tip:'Tours impairs : patineurs. Tours pairs : élastique sous les pieds, élévations latérales jusqu\'à l\'horizontale, sans hausser les épaules. Des épaules rondes font paraître ta taille plus fine.', rest:60, duration:240},
+    {id:'tb_b4',n:'Tabata 4 · Taille', s:'4 min (8 × 20 s / 10 s)', band:true, tabata:{w:20,r:10,n:8,a:'Dead bug rapide',b:'Corps creux (Hollow hold)'}, tip:'Tours impairs : dead bug, bas du dos plaqué au sol, tu expires à chaque extension. Tours pairs : corps creux, bras et jambes tendus au-dessus du sol (plie les genoux si le dos décolle).', rest:0, duration:240},
+    {id:'tb_cd2',n:'Retour au calme : étirements', s:'3 minutes', band:true, tip:'Pectoraux contre un mur, dorsaux (mains sur une table, recule les fesses), épaules bras croisés, 30 s chaque.', rest:0, duration:180},
 ]};
 
 // ─────────────────────────────
@@ -1443,8 +1469,8 @@ var PLANS = {
     ['jeudi','Jour 4 (ex. jeudi)','~55 min'],['dimanche','Dimanche','~35 min à la maison']]},
   C:{name:'Plan C · Semaine chaotique', desc:'2 séances + RPM. Ton minimum NON négociable.', days:[
     ['c1','Séance 1 (ex. lundi)','45-50 min'],['mercredi','RPM (ex. mercredi)','45 min + 10 min'],['c2','Séance 2 (ex. jeudi)','45-50 min'],['dimanche','Dimanche','~35 min (ou 15 min en mode 45 min)']]},
-  N:{name:'Plan Noël · Élastiques + dehors', desc:'Chez maman du 20 au 26/12 : pas de salle. Prends 1 mini-band forte, 1 grand élastique long, un tapis, tes 2 briques, ton élastique de yoga et ta roue abdo.', days:[
-    ['n1','Lundi','~45 min'],['n2','Mardi','~40 min'],['n3','Mercredi','35 min dehors + gainage roue'],['n4','Jeudi','~45 min'],['n5','Samedi','~50 min (pont inclus)'],['dimanche','Dimanche','~35 min souplesse + pont']]}
+  N:{name:'Plan Noël · Élastiques + Tabata', desc:'Chez maman du 20 au 26/12 : pas de salle, juste tes élastiques (mini-band + grand élastique) et un tapis ou une serviette. 2 Tabata remplacent tes RPM. Beau temps et envie de courir ? Le fractionné dehors reste en option.', days:[
+    ['n1','Lundi','~45 min'],['n2','Mardi','~40 min'],['t1','Mercredi','~30 min · remplace le RPM'],['n4','Jeudi','~45 min'],['t2','Vendredi (Noël)','~30 min le matin, avant le repas · facultatif'],['n5','Samedi','~50 min (pont inclus)'],['n3','Option beau temps','fractionné dehors à la place d\'un Tabata'],['dimanche','Dimanche','~35 min souplesse (coussins à la place des briques)']]}
 };
 var PLAN_LBL={A:'Plan A',B:'Plan B',C:'Plan C',N:'🎄 Noël'};
 var curPlan='A';
@@ -1553,7 +1579,7 @@ function openDay(day,keep){
       // ── SÉRIE NORMALE ──
       var block=document.createElement('div');
       block.className='norm-block';
-      block.innerHTML='<div class="norm-header">'+(ex.mob?'🧘 SOUPLESSE — '+(ex.duration?'enchaîne les postures, respire':'tiens la posture, respire, jamais de douleur vive'):'⬜ SÉRIE NORMALE — '+nSets(ex)+' séries · repose-toi entre chaque')+'</div>';
+      block.innerHTML='<div class="norm-header">'+(ex.mob?'🧘 SOUPLESSE — '+(ex.duration?'enchaîne les postures, respire':'tiens la posture, respire, jamais de douleur vive'):(ex.tabata?'⚡ TABATA — '+ex.tabata.n+' tours · '+ex.tabata.w+' s à fond / '+ex.tabata.r+' s de récup':(ex.duration?'⏱ EN CONTINU — lance le chrono':'⬜ SÉRIE NORMALE — '+nSets(ex)+' séries · repose-toi entre chaque')))+'</div>';
       block.appendChild(buildCard(ex,num,exList.length)); num++;
       body.appendChild(block);
       if(ex.rm) calc1rm(ex.id);
@@ -1586,11 +1612,12 @@ function buildCard(ex, num, total, abLabel){
   if(ex.duration){
     var dm=Math.floor(ex.duration/60);
     durationHTML='<div class="duration-timer">'
-      +'<div class="duration-lbl">Chrono séance</div>'
+      +'<div class="duration-lbl">'+(ex.tabata?'Chrono Tabata':'Chrono séance')+'</div>'
+      +(ex.tabata?'<div class="tb-now" id="dt-'+ex.id+'">'+tbIdle(ex.tabata)+'</div>':'')
       +'<div class="duration-count" id="dc-'+ex.id+'">'+dm+':00</div>'
       +'<div class="duration-bar-wrap"><div class="duration-bar-fill" id="db-'+ex.id+'" style="width:0%"></div></div>'
       +'<div class="duration-btns">'
-      +'<button class="duration-start" onclick="startDuration(\''+ex.id+'\','+ex.duration+')">▶ Démarrer</button>'
+      +'<button class="duration-start" onclick="startDuration(\''+ex.id+'\','+ex.duration+')">'+(ex.tabata?'▶ Lancer le Tabata':'▶ Démarrer')+'</button>'
       +'<button class="duration-pause" id="dp-'+ex.id+'" onclick="toggleDurationPause(\''+ex.id+'\')">⏸ Pause</button>'
       +'</div></div>';
   }
@@ -1855,21 +1882,29 @@ function tmPause(k){
   tmSave(k); tmRender();
 }
 function tmAdd(k,s){ var t=TM[k]; if(!t) return; if(t.paused) t.left+=s; else t.end+=s*1000; t.total+=s; tmSave(k); tmRender(); }
-function tmStop(k){ TM[k]=null; tmSave(k); tmRender(); }
+function tmStop(k){ TM[k]=null; if(k==='dur') tbLast=null; tmSave(k); tmRender(); document.querySelectorAll('.tb-now').forEach(function(el){ var c=tbCfg(el.id.slice(3)); if(c) el.innerHTML=tbIdle(c); }); }
 function tmLoop(){ if(!tmIv) tmIv=setInterval(tmTick,250); }
 function tmTick(){
   if(!TM.rest && !TM.dur){ clearInterval(tmIv); tmIv=null; tmRender(); return; }
   ['rest','dur'].forEach(function(k){
     var t=TM[k]; if(!t || t.paused) return;
-    var l=tmLeft(k);
-    if(l>0 && l<=3 && tmLastBeep[k]!==l){ tmLastBeep[k]=l; beep(660,0.12); }
+    var l=tmLeft(k), tb=(k==='dur')?tbCfg(t.id):null;
+    if(tb && l>0){
+      var ph=tbPhase(tb,t.total-l), key=ph.round+ph.kind;
+      if(tbLast!==key){ if(tbLast!==null){ if(ph.kind==='work'){ beepDouble(); if(navigator.vibrate) navigator.vibrate(200); } else beep(440,0.35); } tbLast=key; tbBeepAt=null; }
+      if(ph.left<=3 && ph.left>0 && tbBeepAt!==key+ph.left){ tbBeepAt=key+ph.left; beep(660,0.1); }
+    }
+    else if(l>0 && l<=3 && tmLastBeep[k]!==l){ tmLastBeep[k]=l; beep(660,0.12); }
     if(l<=0){
       var late=Math.round((Date.now()-t.end)/1000);
       TM[k]=null; tmSave(k);
       if(navigator.vibrate) navigator.vibrate([250,90,250,90,250]);
       beepDouble();
       if(k==='rest') showToast(late>4?'⏰ Repos fini depuis '+fmt(late)+' — go ! 💪':'Repos terminé — à toi ! 💪');
-      else showToast('Chrono terminé — bravo ! 🔥');
+      else showToast(tb?'Tabata terminé — bravo ! 🔥 1 min de récup':'Chrono terminé — bravo ! 🔥');
+      if(tb){ tbLast=null; var tdn=document.getElementById('dt-'+t.id), tdc=document.getElementById('dc-'+t.id);
+        if(tdn) tdn.innerHTML='<div class="tb-phase tb-rest">✅ Bloc terminé</div><div class="tb-next">1 min de récup, puis le bloc suivant</div>';
+        if(tdc) tdc.textContent='✓'; }
     }
   });
   tmRender();
@@ -1890,7 +1925,9 @@ function tmRender(){
     var id=el.id.slice(3), on=TM.dur && TM.dur.id===id;
     var b=document.getElementById('db-'+id), pb=document.getElementById('dp-'+id);
     if(!on){ return; }
-    var l=tmLeft('dur'); el.textContent=fmt(l);
+    var l=tmLeft('dur'), tb=tbCfg(id), tbel=document.getElementById('dt-'+id);
+    if(tb){ var ph=tbPhase(tb,TM.dur.total-l); el.textContent=ph.left; if(tbel) tbel.innerHTML=tbNowHTML(tb,ph); }
+    else el.textContent=fmt(l);
     if(b) b.style.width=Math.round((1-l/TM.dur.total)*100)+'%';
     if(pb){ pb.textContent=TM.dur.paused?'▶ Reprendre':'⏸ Pause'; pb.classList.toggle('paused',TM.dur.paused); }
   });
@@ -1901,7 +1938,7 @@ function tmRender(){
   var t=TM[k], l=tmLeft(k);
   f.classList.add('on'); document.body.classList.add('tm-on');
   f.innerHTML='<div class="tmf-info" onclick="tmGoto()"><div class="tmf-lbl">'+(k==='rest'?'⏱ Repos':'⏱ Chrono')+(t.paused?' · en pause':'')+'</div>'
-    +'<div class="tmf-ex">'+exNameById(t.id)+'</div></div>'
+    +'<div class="tmf-ex">'+((k==='dur'&&tbCfg(t.id))?tbFloat(tbCfg(t.id),t.total-l):exNameById(t.id))+'</div></div>'
     +'<div class="tmf-count">'+fmt(l)+'</div>'
     +(k==='rest'?'<button class="tmf-b" onclick="tmAdd(\'rest\',15)">+15</button>':'')
     +'<button class="tmf-b" onclick="tmPause(\''+k+'\')">'+(t.paused?'▶':'⏸')+'</button>'
@@ -1933,6 +1970,20 @@ function editVid(id){
   u=u.trim(); if(u) LS.setItem('yt_'+id,u); else LS.removeItem('yt_'+id);
   if(curDay) openDay(curDay); showToast(u?'Vidéo enregistrée ▶':'Recherche auto rétablie');
 }
+// ─────────────────────────────
+// TABATA : phase en cours (effort / récup), tour, exercice du tour
+// ─────────────────────────────
+var tbLast=null, tbBeepAt=null;
+function tbCfg(id){ var c=null; Object.keys(P).forEach(function(d){ P[d].ex.forEach(function(e){ if(e.id===id && e.tabata) c=e.tabata; }); }); return c; }
+function tbPhase(tb,el){ var per=tb.w+tb.r, r=Math.min(tb.n,Math.floor(el/per)+1), w=el-(r-1)*per; return w<tb.w?{round:r,kind:'work',left:Math.ceil(tb.w-w)}:{round:r,kind:'rest',left:Math.ceil(per-w)}; }
+function tbEx(tb,r){ return r%2?tb.a:tb.b; }
+function tbIdle(tb){ return '<div class="tb-plan"><span class="tb-tag">Tours impairs</span> '+tb.a+'<br><span class="tb-tag">Tours pairs</span> '+tb.b+'<br><small>'+tb.n+' tours · '+tb.w+' s à fond / '+tb.r+' s de récup</small></div>'; }
+function tbNowHTML(tb,ph){
+  var work=ph.kind==='work', nx=work?'':(ph.round<tb.n?'<div class="tb-next">Ensuite : '+tbEx(tb,ph.round+1)+'</div>':'<div class="tb-next">Dernier tour 💪</div>');
+  return '<div class="tb-phase '+(work?'tb-work':'tb-rest')+'">'+(work?'🔥 À FOND':'😮‍💨 RÉCUP')+' · tour '+ph.round+'/'+tb.n+'</div>'
+    +'<div class="tb-ex">'+(work?tbEx(tb,ph.round):'Respire')+'</div>'+nx;
+}
+function tbFloat(tb,el){ var ph=tbPhase(tb,el); return (ph.kind==='work'?'🔥 ':'😮‍💨 Récup · ')+tbEx(tb,ph.kind==='work'?ph.round:Math.min(tb.n,ph.round+1))+' · '+ph.round+'/'+tb.n; }
 // anciennes fonctions appelées par les boutons
 function startRest(id,secs){ tmStart('rest',id,secs); }
 function togglePause(id){ tmPause('rest'); }
@@ -3111,13 +3162,13 @@ function coShare(){var st=ld(coKey(),{c:{},x:[]}),last='',t='🛒 Courses semain
 // AGENDA — planification semaine par semaine (.ics sans répétition)
 // ─────────────────────────────
 var JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-var AG_SESS=[['','— Repos / rien —'],['lundi','💪 Fessiers LOURD + grand écart'],['mardi','🏋️ Haut du corps · dos large + épaules'],['mercredi','🚴‍♀️ RPM + gainage'],['jeudi','🍑 Ischios + fessiers volume + grand écart'],['samedi','🔥 Fessiers haut + dos + épaules + pont'],['c1','⚡ Fessiers + Dos A (plan C)'],['c2','🔥 Fessiers + Dos B (plan C)'],['dimanche','🧘‍♀️ Souplesse grand écart + pont']];
-var AG_PRE={A:['dimanche','lundi','mardi','mercredi','jeudi','','samedi'],B:['dimanche','lundi','mardi','mercredi','jeudi','',''],C:['dimanche','c1','','mercredi','c2','','']};
-var AG_DUR={'':60,dimanche:30};
+var AG_SESS=[['','— Repos / rien —'],['lundi','💪 Fessiers LOURD + grand écart'],['mardi','🏋️ Haut du corps · dos large + épaules'],['mercredi','🚴‍♀️ RPM + gainage'],['jeudi','🍑 Ischios + fessiers volume + grand écart'],['samedi','🔥 Fessiers haut + dos + épaules + pont'],['c1','⚡ Fessiers + Dos A (plan C)'],['c2','🔥 Fessiers + Dos B (plan C)'],['dimanche','🧘‍♀️ Souplesse grand écart + pont'],['n1','🎄 Noël · Fessiers (élastiques)'],['n2','🎄 Noël · Haut du corps (élastiques)'],['t1','⚡ Tabata fessiers + cardio'],['n4','🎄 Noël · Ischios + fessiers (élastiques)'],['t2','⚡ Tabata haut du corps + taille'],['n5','🎄 Noël · Fessiers haut + épaules'],['n3','🎄 Noël · Fractionné dehors']];
+var AG_PRE={A:['dimanche','lundi','mardi','mercredi','jeudi','','samedi'],B:['dimanche','lundi','mardi','mercredi','jeudi','',''],C:['dimanche','c1','','mercredi','c2','',''],N:['dimanche','n1','n2','t1','n4','t2','n5']};
+var AG_DUR={'':60,dimanche:35,t1:30,t2:30};
 var agMon=null, agRows=null;
 function mondayOf(d){var m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m;}
 function agKey(){return 'ag_'+iso(agMon);}
-function agDefaultRows(pre){var last=ld('ag_last',{});return [1,2,3,4,5,6,0].map(function(dow){var k=AG_PRE[pre||'A'][dow]||'';var lt=last[k]||{};return {dow:dow,k:k,t:lt.t||(dow===3?'19:00':(dow===6?'10:00':'09:00')),dur:lt.dur||(AG_DUR[k]||60)};});}
+function agDefaultRows(pre){var last=ld('ag_last',{});return [1,2,3,4,5,6,0].map(function(dow){var k=AG_PRE[pre||'A'][dow]||'';var lt=last[k]||{};return {dow:dow,k:k,t:lt.t||(dow===3&&k==='mercredi'?'19:00':(dow===6?'10:00':'09:00')),dur:lt.dur||(AG_DUR[k]||60)};});}
 function goAgenda(){ if(!agMon){ var n=new Date(); agMon=mondayOf(n); if(n.getDay()===0||n.getDay()===6){agMon.setDate(agMon.getDate()+7);} } agLoad(); renderAgenda(); show('p-agenda'); }
 function agLoad(){ agRows=ld(agKey(),null)||agDefaultRows(curPlan||'A'); agRows.forEach(function(r){ if(r.k&&!P[r.k]) r.k=''; }); } // anciennes séances (vendredi, dos complet) retirées
 function agStore(){ sd(agKey(),agRows); var last=ld('ag_last',{}); agRows.forEach(function(r){ if(r.k) last[r.k]={t:r.t,dur:r.dur}; }); sd('ag_last',last); }
